@@ -13,7 +13,11 @@ Dashboard ôn tập trực tuyến cho học sinh lớp 7, soạn theo "Nội du
 | Công nghệ 7 | 25 | Trồng trọt · Đất trồng & làm đất · Gieo trồng & chăm sóc · Thu hoạch · Nhân giống |
 | Tin học 7 | 20 | Làm quen bảng tính · Công thức · Hàm SUM, AVERAGE, MAX, MIN |
 
-Tính năng mới (bản 4):
+Tính năng mới (bản 6):
+- Sau khi nộp bài thi thử (hoặc hết giờ), trang mở tab **📊 Kết quả thi thử** gồm: điểm quy đổi, số câu đúng/sai/chưa làm; **bản đồ bài làm** (ô xanh = đúng, ô đỏ = sai, ô viền nét đứt = chưa làm, bấm vào ô để xem lời giải); **bảng theo dõi theo chủ đề** xếp từ yếu đến mạnh (🔴 Cần ôn kỹ dưới 50%, 🟠 Ôn thêm dưới 80%, 🟢 Đã nắm chắc); **danh sách nội dung cần luyện** cho từng câu sai (em chọn gì, đáp án đúng, điều cần nhớ).
+- Nút **🔁 Làm lại câu sai / chưa làm**: chỉ hiện các câu sai và chưa làm, có thanh tiến độ "còn … câu · đã đúng …" và nút quay về báo cáo. Báo cáo của lần thi được giữ nguyên để so sánh.
+
+Tính năng bản 4:
 - **🧭 Gợi ý cách làm** cho cả 280 câu trắc nghiệm và 73 bài tự luận: bấm để xem hướng suy nghĩ trước khi chọn đáp án; sau khi trả lời, lời giải hiện kèm "Cách làm".
 - **Tiếng Anh**: mỗi câu trắc nghiệm có bảng "Vì sao chọn / loại từng phương án". Phần tự luận thành bài tập tương tác: điền từ (có ngân hàng đáp án xáo trộn, kiểm tra từng câu) và ghép câu từ các ô từ xáo trộn.
 - **Toán**: đề tự luận tách mỗi ý một dòng, có gợi ý các bước trước khi xem lời giải.
