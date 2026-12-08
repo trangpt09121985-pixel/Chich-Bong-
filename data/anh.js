@@ -1,220 +1,114 @@
-/* MÔN TIẾNG ANH 7 – First Mid-term Revision, Units 1–3 (My hobbies · Healthy living · Community service) */
+/* TIẾNG ANH 7 – CUỐI HỌC KÌ I: phần VI – VIII của đề cương + bài bổ sung Units 4 – 6 */
 window.QZ = window.QZ || { subjects: {} };
 (function () {
-  const PH = 'Phát âm', LG = 'Ngữ pháp & từ vựng', RD = 'Đọc hiểu', LS = 'Nghe', WR = 'Viết câu';
-  const R1 = 'Revision 1', R2 = 'Revision 2', NEW = 'Bài bổ sung';
-  const READ1 = '<p><b>Volunteering at Green Hands Club</b></p><p>Minh is a Grade 7 student. Every Saturday morning, he and other members of the Green Hands Club pick up rubbish in the park near his school. Last month, the club collected 200 old books and sent them to a village library in the mountains. Minh says volunteering is not always easy, but it is very <u>rewarding</u>. He has learnt how to work in a team, and he has made many new friends. "Volunteer work teaches me to care about other people," he says.</p>';
-  const READ2 = '<p><b>Calories and your body</b></p><p>We need energy to walk, study and even sleep. We get this energy from food, and we measure it in calories. Different people need different amounts of calories. A teenager who plays football every day needs more calories than a person who sits at a computer all day. If we eat more calories than our body uses, we may put on weight. If we eat too <u>few</u> calories, we may feel tired and weak. The best way is to eat a balanced diet and do exercise regularly.</p>';
+  const PH = 'Phát âm', LG = 'Ngữ pháp & từ vựng', RD = 'Đọc hiểu', WR = 'Viết câu';
+  const R6 = 'Phần VI · Reading', NEW = 'Bài bổ sung (Units 4 – 6)';
   const say = true;
+  const READ = `<p><b>Colours in art</b></p>
+    <p>Artists use colour to create patterns. Colour can also show different <u>moods</u>. Bright colours make us feel happy and energetic. Dark colours make us feel <u>calm</u> or sad. The primary colours are red, yellow, and blue. They are the colours that can be mixed together to make different colours. Mixing two primary colours makes a secondary colour. The secondary colours are orange, green, and violet. Orange is made by mixing yellow and red. Green is made by mixing yellow and blue. Violet is made by mixing red and blue. Intermediate colours can be made by mixing two primary colours and a secondary colour together. Some intermediate colours are blue violet and red orange. Black, white, and grey are special colours. They are called neutral colours.</p>
+    <p>Colours have been organised into a colour wheel. It shows the three primary colours, the three secondary colours, and the six intermediate colours. Artists use the colour wheel to help them know which colours they want to use together.</p>`;
+
+  /* Bánh xe màu: 3 màu cơ bản → 3 màu thứ cấp */
+  function wheel() {
+    const C = [['#e53935', 'red'], ['#fb8c00', 'orange'], ['#fdd835', 'yellow'], ['#43a047', 'green'], ['#1e88e5', 'blue'], ['#8e24aa', 'violet']];
+    let s = '';
+    C.forEach(([col, n], i) => {
+      const a0 = (i * 60 - 120) * Math.PI / 180, a1 = ((i + 1) * 60 - 120) * Math.PI / 180, r = 70, cx = 110, cy = 95;
+      const p = (a, rr) => (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1);
+      s += `<path d="M${cx} ${cy} L${p(a0, r)} A${r} ${r} 0 0 1 ${p(a1, r)} Z" style="fill:${col};stroke:#fff;stroke-width:2" class="pop" />`;
+      const am = (a0 + a1) / 2;
+      s += `<text x="${(cx + 88 * Math.cos(am)).toFixed(1)}" y="${(cy + 88 * Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" class="${i % 2 ? '' : 'b'}" style="font-size:11px">${n}</text>`;
+    });
+    s += `<text x="230" y="40" class="b" style="font-size:11px">Primary (cơ bản):</text><text x="230" y="56" style="font-size:11px">red · yellow · blue</text>`;
+    s += `<text x="230" y="86" class="b" style="font-size:11px">Secondary (thứ cấp):</text><text x="230" y="102" style="font-size:11px">yellow + red = orange</text><text x="230" y="118" style="font-size:11px">yellow + blue = green</text><text x="230" y="134" style="font-size:11px">red + blue = violet</text>`;
+    s += `<text x="230" y="164" class="b" style="font-size:11px">Neutral: black · white · grey</text>`;
+    return `<svg class="fig" viewBox="0 0 380 190" role="img" aria-label="Bánh xe màu">${s}</svg>`;
+  }
 
   QZ.subjects.anh = {
     name: 'Tiếng Anh 7', short: 'Tiếng Anh',
-    tagline: 'Units 1–3: My hobbies · Healthy living · Community service',
-    topics: [PH, LG, RD, LS, WR],
+    tagline: 'Đọc hiểu · Viết lại câu · Viết câu hoàn chỉnh · Ôn Units 4 – 6',
+    topics: [RD, WR, PH, LG],
     scope: [
-      { h: 'Vocabulary (Unit 1 – 3)', items: ['Unit 1: My hobbies – collecting, gardening, making models, arranging flowers, horse riding…', 'Unit 2: Healthy living – calories, junk food, sunburn, acne, runny nose, obesity…', 'Unit 3: Community service – volunteer, donate, homeless, elderly, orphanage, clean-up…'] },
-      { h: 'Language focus', items: ['Present simple + Past simple: review.', 'Verbs of liking / disliking + V-ing: like, love, enjoy, hate, detest, fancy, be fond of, be keen on, be interested in…', 'Simple sentences (câu đơn: một mệnh đề S + V).'],
-        tip: 'Hiện tại đơn: thói quen, sự thật, lịch trình (The flight <b>departs</b> at 3 p.m.). Quá khứ đơn: việc đã xong, có mốc thời gian quá khứ (last summer, yesterday, in 1946).' },
-      { h: 'Skills', items: ['Reading: thông tin cụ thể về sở thích, lượng calo, người trẻ làm việc cộng đồng.', 'Listening: sở thích, vấn đề sức khoẻ và lời khuyên, công việc tình nguyện của học sinh.'] },
-      { h: 'Phiếu 4 (Practice 4)', items: ['40 câu: phát âm (1–6), từ vựng – ngữ pháp (7–16), giao tiếp (17–18), điền từ vào đoạn văn (19–23), đọc hiểu (24–29), điền câu vào đoạn (30–33), biển báo – tin nhắn (34–36), nghe (37–40).', 'Chọn chủ đề <b>Phiếu 4</b> trong tab Trắc nghiệm để làm riêng phiếu này.'], tip: 'Phần nghe: phiếu không kèm file âm thanh, lời thoại được soạn khớp với các phương án và đọc bằng giọng máy; được bấm nghe 2 lần như khi thi.' },
-      { h: 'Types of exercises', items: ['Phonetics: underlined words, stress pattern.', 'Language focus: multiple choice, find and correct mistakes, word forms / tenses.', 'Reading: gap fill, comprehension (closest / opposite meaning, main idea, details).', 'Writing: rewrite sentences, complete sentences.', 'Listening: listen and circle the correct answer.'] }
+      { h: 'Nội dung trong đề cương (trang cuối)', items: ['VI. Đọc đoạn văn "Colours in art" và chọn đáp án A, B, C, D (6 câu).', 'VII. Viết lại câu theo từ cho sẵn: fond, as, same, cost, different, How about, interested (7 câu).', 'VIII. Viết câu hoàn chỉnh từ từ gợi ý (5 câu).'] },
+      { h: 'Cấu trúc cần nhớ', items: ['like / enjoy + V-ing = be fond of / be interested in + V-ing.', 'So sánh: (not) as + adj + as; the same as; different from.', 'How much is…? = How much does … cost?', "Let's + V = How about / What about + V-ing?", 'Would you like + N/to V…?'],
+        tip: 'Sau giới từ (of, in, about…) động từ luôn ở dạng <b>V-ing</b>: fond of <b>listening</b>, interested in <b>taking</b>, How about <b>going</b>.' },
+      { h: 'Ôn bổ sung Units 4 – 6', items: ['Unit 4 – Music and arts: /ʃ/ và /ʒ/; so sánh as…as, the same as, different from, like.', 'Unit 5 – Food and drink: /ɒ/ và /ɔː/; some / a lot of / lots of; How much / How many.', 'Unit 6 – A visit to a school: /tʃ/ và /dʒ/; giới từ chỉ thời gian at / in / on.'],
+        tip: 'Phần bổ sung do giáo viên biên soạn thêm để luyện tập, không có trong bản chụp đề cương.' }
     ],
     questions: [
-      /* ---------- PHÁT ÂM ---------- */
-      { t: PH, src: R1, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['n<u>ur</u>se', 'b<u>ir</u>thday', 'ret<u>ur</u>n', 'gov<u>er</u>nment'], a: 3,
-        e: '<ul><li>nurse /nɜːs/, birthday /ˈbɜːθdeɪ/, return /rɪˈtɜːn/ → âm <b>/ɜː/</b> (nằm trong âm tiết được nhấn).</li><li>government /ˈɡʌvənmənt/ → "er" ở âm tiết không nhấn đọc là <b>/ə/</b>.</li></ul>', tip: 'Bấm 🔊 ở mỗi phương án để nghe phát âm.' },
-      { t: PH, src: R1, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['<u>ear</u>n', 'f<u>ir</u>st', 'st<u>ir</u>', 'fut<u>ure</u>'], a: 3,
-        e: '<p>earn /ɜːn/, first /fɜːst/, stir /stɜː/ → <b>/ɜː/</b>. future /ˈfjuːtʃə/ → "ure" đọc <b>/ə/</b>.</p>' },
-      { t: PH, src: R1, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['pur<u>ch</u>ase', '<u>ch</u>aracter', 'mer<u>ch</u>andise', '<u>ch</u>ocolate'], a: 1,
-        e: '<p>"ch" thường đọc <b>/tʃ/</b>: purchase /ˈpɜːtʃəs/, merchandise /ˈmɜːtʃəndaɪs/, chocolate /ˈtʃɒklət/.</p><p>character /ˈkærəktə/ đọc <b>/k/</b> (gốc Hy Lạp, giống chemistry, school, mechanic).</p>' },
-      { t: PH, src: R1, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['cou<u>gh</u>', 'tou<u>gh</u>', 'spa<u>gh</u>etti', 'kni<u>f</u>e'], a: 2,
-        e: '<p>cough /kɒf/, tough /tʌf/: "gh" đọc <b>/f/</b>; knife /naɪf/: "f" đọc /f/.</p><p>spaghetti /spəˈɡeti/: "gh" đọc <b>/ɡ/</b>.</p>' },
-      { t: PH, src: R1, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['<u>f</u>ork', '<u>v</u>ampire', 'mo<u>v</u>e', 'o<u>f</u>'], a: 0,
-        e: '<p>vampire, move đọc <b>/v/</b>; "of" /əv/ cũng đọc <b>/v/</b> (ngoại lệ cần nhớ).</p><p>fork /fɔːk/ đọc <b>/f/</b>.</p>' },
-      { t: PH, src: R2, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['<u>ch</u>arity', 'me<u>ch</u>anic', '<u>ch</u>emistry', 'eara<u>ch</u>e'], a: 0,
-        e: '<p>charity /ˈtʃærəti/ → <b>/tʃ/</b>.</p><p>mechanic /mɪˈkænɪk/, chemistry /ˈkemɪstri/, earache /ˈɪəreɪk/ → <b>/k/</b>.</p>' },
-      { t: PH, src: R2, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['o<u>f</u>', '<u>f</u>unny', 'wi<u>f</u>e', 'bookshel<u>f</u>'], a: 0,
-        e: '<p>funny, wife, bookshelf: "f" đọc <b>/f/</b>. "of" /əv/: "f" đọc <b>/v/</b>.</p>' },
-      { t: PH, src: R2, ic: '🔤', say, q: 'Find the word which has a different sound in the part underlined.',
-        o: ['<u>c</u>ommune', '<u>c</u>ooker', '<u>c</u>itizen', '<u>c</u>ountry'], a: 2,
-        e: '<p>"c" đứng trước <b>e, i, y</b> thường đọc /s/: citizen /ˈsɪtɪzn/.</p><p>Đứng trước a, o, u đọc /k/: commune /ˈkɒmjuːn/, cooker /ˈkʊkə/, country /ˈkʌntri/.</p>' },
-      { t: PH, src: R1, ic: '🎵', say, q: 'Find the word which has a different stress pattern from the others.',
-        o: ['above', 'apple', 'alone', 'again'], a: 1,
-        e: '<p>a<b>BOVE</b> /əˈbʌv/, a<b>LONE</b> /əˈləʊn/, a<b>GAIN</b> /əˈɡen/ → nhấn âm 2 (âm "a" đầu đọc /ə/ không bao giờ được nhấn).</p><p><b>AP</b>ple /ˈæpl/ → nhấn âm 1.</p>' },
-      { t: PH, src: R1, ic: '🎵', say, q: 'Find the word which has a different stress pattern from the others.',
-        o: ['dictation', 'decision', 'librarian', 'carefully'], a: 3,
-        e: '<p>Đuôi <b>-tion, -sion, -ian</b> làm trọng âm rơi vào âm tiết ngay trước nó: dic<b>TA</b>tion, de<b>CI</b>sion, li<b>BRA</b>rian → âm 2.</p><p><b>CARE</b>fully → âm 1 (hậu tố -ful, -ly không đổi trọng âm của từ gốc "care").</p>' },
-      { t: PH, src: R1, ic: '🎵', say, q: 'Find the word which has a different stress pattern from the others.',
-        o: ['encounter', 'determine', 'entertain', 'endanger'], a: 2,
-        e: '<p>en<b>COUN</b>ter, de<b>TER</b>mine, en<b>DAN</b>ger → âm 2.</p><p>enter<b>TAIN</b> /ˌentəˈteɪn/ → âm 3.</p>' },
-      { t: PH, src: R1, ic: '🎵', say, q: 'Find the word which has a different stress pattern from the others.',
-        o: ['mountain', 'maintain', 'fountain', 'certain'], a: 1,
-        e: '<p><b>MOUN</b>tain, <b>FOUN</b>tain, <b>CER</b>tain là danh từ / tính từ 2 âm tiết → nhấn âm 1.</p><p>main<b>TAIN</b> là động từ, nhấn âm 2.</p>', tip: 'Đa số danh từ, tính từ 2 âm tiết nhấn âm 1; đa số động từ 2 âm tiết nhấn âm 2.' },
-      { t: PH, src: R1, ic: '🎵', say, q: 'Find the word which has a different stress pattern from the others.',
-        o: ['answer', 'allow', 'except', 'import (v)'], a: 0,
-        e: '<p>al<b>LOW</b>, ex<b>CEPT</b>, im<b>PORT</b> (động từ) → âm 2.</p><p><b>AN</b>swer → âm 1.</p>' },
-      { t: PH, src: R2, ic: '🎵', say, q: 'Choose the word with the different stress pattern.',
-        o: ['enjoy', 'collect', 'escape', 'paper'], a: 3,
-        e: '<p>en<b>JOY</b>, col<b>LECT</b>, es<b>CAPE</b> là động từ → âm 2. <b>PA</b>per là danh từ → âm 1.</p>' },
-      { t: PH, src: R2, ic: '🎵', say, q: 'Choose the word with the different stress pattern.',
-        o: ['answer', 'prepare', 'repair', 'attract'], a: 0,
-        e: '<p>pre<b>PARE</b>, re<b>PAIR</b>, at<b>TRACT</b> → âm 2. <b>AN</b>swer → âm 1.</p>' },
-      { t: PH, src: R2, ic: '🎵', say, q: 'Choose the word with the different stress pattern.',
-        o: ['raincoat', 'machine', 'airport', 'bookshop'], a: 1,
-        e: '<p>Danh từ ghép <b>RAIN</b>coat, <b>AIR</b>port, <b>BOOK</b>shop → nhấn âm 1. ma<b>CHINE</b> /məˈʃiːn/ → âm 2.</p>' },
+      /* ---------- VI. READING ---------- */
+      { t: RD, src: R6, ic: '🎨', passage: READ, q: '1. What is the main idea of the passage?', o: ['Artists only use dark colours.', 'Artists like to paint sad pictures.', 'Colours are used in art to create moods and patterns.', 'The colour wheel is not useful to artists.'], a: 2,
+        hint: 'Câu chủ đề thường nằm ở câu đầu đoạn: "Artists use colour to create patterns. Colour can also show different moods."', e: '<p>Cả bài nói về cách dùng màu trong nghệ thuật để tạo hoa văn (patterns) và thể hiện tâm trạng (moods) → <b>C</b>.</p>',
+        why: ['Sai: bài nói cả màu sáng (bright colours)', 'Không được nhắc trong bài', 'Đúng – ý chính của cả đoạn', 'Trái với bài: bánh xe màu giúp họa sĩ chọn màu'] },
+      { t: RD, src: R6, ic: '🔍', passage: READ, q: '2. Which of the following is NOT true according to the passage?', o: ['Orange is made by mixing yellow and red.', 'Neutral colours include black and white.', 'Primary colours are made from secondary colours.', 'Artists use the colour wheel to choose colours.'], a: 2,
+        hint: 'Tìm câu <b>sai</b> so với bài. Màu thứ cấp được tạo ra từ màu nào?', e: '<p>Bài viết: "Mixing two primary colours makes a secondary colour" – màu <b>thứ cấp</b> được tạo từ màu <b>cơ bản</b>, không phải ngược lại → C sai.</p>', ef: wheel() },
+      { t: RD, src: R6, ic: '😊', passage: READ, q: '3. The word "moods" in the passage is CLOSEST in meaning to:', o: ['Feelings', 'Colours', 'Paintings', 'Pictures'], a: 0,
+        hint: 'Câu sau giải thích: "Bright colours make us feel happy…" – "feel" gợi ý nghĩa của moods.', e: '<p><b>moods</b> = tâm trạng ≈ <b>feelings</b> (cảm xúc).</p>' },
+      { t: RD, src: R6, ic: '⚡', passage: READ, q: '4. The word "calm" in the passage is OPPOSITE in meaning to:', o: ['Sad', 'Energetic', 'Quiet', 'Gentle'], a: 1,
+        hint: 'OPPOSITE = <b>trái nghĩa</b>. Trong bài, calm (dark colours) đối lập với từ nào ở câu trước (bright colours)?',
+        e: '<p>calm = bình tĩnh, êm dịu. Trái nghĩa là <b>energetic</b> (tràn đầy năng lượng). Bài đặt hai từ đối lập: bright colours → happy and <b>energetic</b>; dark colours → <b>calm</b> or sad.</p><div class="memo">Bản làm của học sinh khoanh C (Quiet) – đây là từ <b>gần nghĩa</b> với calm, không phải trái nghĩa. Gentle cũng gần nghĩa.</div>',
+        why: ['Sad không phải trái nghĩa của calm', 'Đúng – trái nghĩa', 'Quiet gần nghĩa (đồng nghĩa) với calm', 'Gentle gần nghĩa với calm'] },
+      { t: RD, src: R6, ic: '🎡', passage: READ, q: '5. Why do artists use the colour wheel?', o: ['To avoid using bright colours', 'To learn how to make paints', 'To decide which colours look good together', 'To stop using neutral colours'], a: 2,
+        hint: 'Câu cuối bài: "…to help them know which colours they want to use together."', e: '<p>"Artists use the colour wheel to help them know which colours they want to use together" → <b>C</b>.</p>' },
+      { t: RD, src: R6, ic: '🧪', passage: READ, q: '6. What happens when you mix two primary colours?', o: ['You get a neutral colour', 'You get a darker colour', 'You get a secondary colour', 'You get a colour wheel'], a: 2,
+        hint: '"Mixing two primary colours makes a …"', e: '<p>"Mixing two primary colours makes a <b>secondary colour</b>" → C. Ví dụ: yellow + blue = green.</p>', ef: wheel() },
 
-      /* ---------- NGỮ PHÁP & TỪ VỰNG ---------- */
-      { t: LG, src: R1, ic: '🪙', q: 'My sister has a lot of coins from different countries. Her hobby is ______.',
-        o: ['building dollhouses', 'collecting coins', 'swimming', 'making models'], a: 1,
-        e: '<p>"a lot of coins from different countries" (rất nhiều đồng xu từ nhiều nước) → sở thích là <b>collecting coins</b> (sưu tầm tiền xu).</p>' },
-      { t: LG, src: R1, ic: '🦐', q: 'The seafood she ate this morning makes her feel ______ all over.',
-        o: ['well', 'good', 'itchy', 'weak'], a: 2,
-        e: '<p><b>itchy</b> = ngứa. "all over" (khắp người) + ăn hải sản → dấu hiệu dị ứng, ngứa. Cấu trúc make sb feel + adj.</p>' },
-      { t: LG, src: R1, ic: '🤧', q: 'When you have a flu, you may have a cough and a ______ nose.',
-        o: ['run', 'flying', 'runny', 'flowing'], a: 2,
-        e: '<p><b>a runny nose</b> = sổ mũi (cụm cố định). Trước danh từ cần tính từ "runny".</p>' },
-      { t: LG, src: R1, ic: '😂', q: 'Laughing is very good ______ your health.',
-        o: ['for', 'of', 'at', 'to'], a: 0,
-        e: '<p><b>be good for</b> sth = có lợi cho. Phân biệt: <i>be good at</i> = giỏi về (She is good at maths).</p>' },
-      { t: LG, src: R1, ic: '🤝', q: 'Volunteer activities often include ______ money for people in need, cooking and giving food.',
-        o: ['rising', 'raising', 'taking', 'getting'], a: 1,
-        e: '<p><b>raise money</b> = quyên góp, gây quỹ. "rise" là nội động từ (tự tăng lên), không có tân ngữ.</p>' },
-      { t: LG, src: R1, ic: '🧸', q: 'Toys of Hope provides toys, books and clothing ______ needy and homeless children.',
-        o: ['from', 'with', 'for', 'of'], a: 2,
-        e: '<p><b>provide sth for sb</b> = cung cấp cái gì cho ai (= provide sb with sth).</p>' },
-      { t: LG, src: R2, ic: '🍳', q: 'A breakfast provides your body with the calories it needs for ______.',
-        o: ['strength', 'energy', 'power', 'effort'], a: 1,
-        e: '<p>Calo là đơn vị đo <b>năng lượng</b> (energy) mà cơ thể nhận từ thức ăn.</p>' },
-      { t: LG, src: R2, ic: '🌷', q: 'I enjoy ______ in the morning because I find it good ______ my health.',
-        o: ['gardening / for', 'gardening / to', 'garden / for', 'garden / at'], a: 0,
-        e: '<p>Sau <b>enjoy</b> dùng <b>V-ing</b> → gardening. "good <b>for</b> my health" = tốt cho sức khoẻ.</p>', tip: 'like, love, enjoy, hate, detest, fancy, don\'t mind + V-ing.' },
-      { t: LG, src: R2, ic: '🍔', q: 'Eating junk food is ______ because it will make you ______ weight quickly.',
-        o: ['unhealthy / lose', 'healthy / put on', 'unhealthy / gain', 'healthy / lost'], a: 2,
-        e: '<p>Đồ ăn vặt <b>không lành mạnh</b> (unhealthy) và làm bạn <b>tăng cân</b> (gain weight = put on weight).</p>' },
-      { t: LG, src: R2, ic: '🎬', q: 'Tom: "I\'m not sure what to do this evening. Any idea?" – Anna: "______"',
-        o: ['Why don\'t we go to the cinema?', 'You will go to the cinema, perhaps?', 'Do you go to the cinema, perhaps?', 'Why shouldn\'t we go to the cinema?'], a: 0,
-        e: '<p>Đưa ra gợi ý: <b>Why don\'t we + V?</b> = Sao chúng ta không…? (= Let\'s + V).</p>' },
-      { t: LG, src: R1, ic: '🧁', q: 'Last summer, my mother ______ me to bake cupcakes.',
-        o: ['teaches', 'taught', 'has taught', 'teached'], a: 1,
-        e: '<p>"Last summer" là mốc quá khứ → <b>quá khứ đơn</b>. teach là động từ bất quy tắc: teach – <b>taught</b> – taught.</p>' },
-      { t: LG, src: R1, ic: '🏠', q: 'Claire ______ at the homeless shelter once a week.',
-        o: ['volunteer', 'volunteers', 'volunteered', 'is volunteer'], a: 1,
-        e: '<p>"once a week" (mỗi tuần một lần) → thói quen → <b>hiện tại đơn</b>; chủ ngữ số ít (Claire) → thêm <b>-s</b>.</p>' },
-      { t: LG, src: R1, ic: '✈️', q: 'My flight ______ for Ho Chi Minh City at 3 p.m.',
-        o: ['depart', 'departs', 'departed', 'departing'], a: 1,
-        e: '<p>Lịch trình tàu xe, máy bay dùng <b>hiện tại đơn</b> dù sự việc ở tương lai: The flight <b>departs</b> at 3 p.m.</p>' },
-      { t: LG, src: R2, ic: '🌅', q: '______ the Sun ______ in the East or in the West, Mom?',
-        o: ['Do / rise', 'Does / rise', 'Does / rises', 'Is / rise'], a: 1,
-        e: '<p>Sự thật hiển nhiên → hiện tại đơn. Câu hỏi với chủ ngữ số ít: <b>Does + S + V (nguyên mẫu)</b>?</p>' },
-      { t: LG, src: R1, ic: '📚', q: 'Jane suggested ______ old books and toys to needy children.',
-        o: ['donate', 'to donate', 'donating', 'donated'], a: 2,
-        e: '<p><b>suggest + V-ing</b> = đề nghị làm gì.</p>' },
-      { t: LG, src: R1, ic: '🎨', q: 'Her painting isn\'t very impressive. She needs a bit of ______. (create)',
-        o: ['create', 'creative', 'creativity', 'creatively'], a: 2,
-        e: '<p>Sau "a bit of" cần <b>danh từ</b> → creativity (sự sáng tạo). creative là tính từ, creatively là trạng từ.</p>' },
-      { t: LG, src: R1, ic: '🥦', q: 'Eating ______ is good for our health. (health)',
-        o: ['health', 'healthy', 'healthily', 'healthier'], a: 2,
-        e: '<p>Bổ nghĩa cho động từ "eating" cần <b>trạng từ</b> → healthily (một cách lành mạnh).</p>' },
-      { t: LG, src: R1, ic: '🥗', q: 'My uncle is a ______. He doesn\'t eat meat or fish. (vegetable)',
-        o: ['vegetable', 'vegetarian', 'vegetation', 'vegetables'], a: 1,
-        e: '<p>Sau "a" cần danh từ chỉ người: <b>vegetarian</b> = người ăn chay.</p>' },
-      { t: LG, src: R2, ic: '👵', q: 'We help the ______ with housework and gardening. (old)',
-        o: ['older', 'oldest', 'elderly', 'olds'], a: 2,
-        e: '<p><b>the elderly</b> = người cao tuổi (the + adj chỉ một nhóm người). Cách nói lịch sự hơn "the old".</p>' },
-      { t: LG, src: R2, ic: '🏠', q: 'The homeless shelters are entirely staffed by ______ workers. (volunteer)',
-        o: ['volunteer', 'volunteers', 'voluntary', 'volunteering'], a: 2,
-        e: '<p>Đứng trước danh từ "workers" cần <b>tính từ</b> → voluntary (tình nguyện, không lương).</p>' },
-      { t: LG, src: R2, ic: '⚖️', q: 'People in this area have a problem with ______. (obese)',
-        o: ['obese', 'obesity', 'obesely', 'obeses'], a: 1,
-        e: '<p>Sau giới từ "with" cần <b>danh từ</b> → obesity (bệnh béo phì).</p>' },
-      { t: LG, src: NEW, ic: '🔎', q: 'Find the mistake: <i>My brother <u>enjoys</u> (A) <u>to make</u> (B) models <u>in</u> (C) his <u>free</u> (D) time.</i>',
-        o: ['enjoys', 'to make', 'in', 'free'], a: 1,
-        e: '<p>Sau enjoy dùng V-ing: <b>to make → making</b>.</p><p>Câu đúng: My brother enjoys making models in his free time.</p>' },
-      { t: LG, src: NEW, ic: '🔎', q: 'Find the mistake: <i>Last week, we <u>collect</u> (A) books <u>and</u> (B) clothes <u>for</u> (C) poor <u>children</u> (D).</i>',
-        o: ['collect', 'and', 'for', 'children'], a: 0,
-        e: '<p>"Last week" → quá khứ đơn: <b>collect → collected</b>.</p>' },
-      { t: LG, src: NEW, ic: '🧱', q: 'Which of the following is a <b>simple sentence</b>?',
-        o: ['I like gardening, and my sister likes cooking.', 'My grandmother grows vegetables in her small garden.', 'I stayed at home because I had a cold.', 'She was tired, but she finished her homework.'], a: 1,
-        e: '<p><b>Câu đơn</b> chỉ có <b>một</b> mệnh đề (một cụm chủ ngữ – vị ngữ): My grandmother (S) grows (V) vegetables…</p><p>Các câu còn lại có hai mệnh đề nối bằng and, because, but.</p>',
-        ef: ['sentence', [['My grandmother', 'CN', 'Subject'], ['grows', 'VN', 'Verb'], ['vegetables in her small garden.', 'VN', 'Object + place']]] },
+      /* ---------- BỔ SUNG: PHÁT ÂM ---------- */
+      { t: PH, src: NEW, ic: '🔈', say, q: 'Choose the word whose underlined part is pronounced differently: musi<u>c</u>ian · televi<u>s</u>ion · o<u>c</u>ean · ma<u>ch</u>ine', o: ['musician', 'television', 'ocean', 'machine'], a: 1,
+        hint: 'Âm /ʃ/ (như "sh") và /ʒ/ (như "s" trong usually).', e: '<p>television /ˈtelɪvɪʒn/ đọc <b>/ʒ/</b>; ba từ còn lại đọc /ʃ/: musician /mjuˈzɪʃn/, ocean /ˈəʊʃn/, machine /məˈʃiːn/.</p>' },
+      { t: PH, src: NEW, ic: '🔈', say, q: 'Choose the word whose underlined part is pronounced differently: p<u>o</u>rk · sp<u>o</u>rt · h<u>o</u>t · f<u>o</u>rk', o: ['pork', 'sport', 'hot', 'fork'], a: 2,
+        hint: '/ɒ/ ngắn và /ɔː/ dài. Chữ "or" thường đọc /ɔː/.', e: '<p>hot /hɒt/ đọc <b>/ɒ/</b> (ngắn); pork, sport, fork đọc /ɔː/ (dài).</p>' },
+      { t: PH, src: NEW, ic: '🔈', say, q: 'Choose the word whose underlined part is pronounced differently: <u>ch</u>ess · tea<u>ch</u>er · ju<u>dg</u>e · lun<u>ch</u>', o: ['chess', 'teacher', 'judge', 'lunch'], a: 2,
+        hint: '/tʃ/ (như "ch") và /dʒ/ (như "j").', e: '<p>judge /dʒʌdʒ/ đọc <b>/dʒ/</b>; chess, teacher, lunch đọc /tʃ/.</p>' },
 
-      /* ---------- ĐỌC HIỂU ---------- */
-      { t: RD, src: NEW, ic: '🌳', passage: READ1, q: 'When does Minh\'s club pick up rubbish?',
-        o: ['Every Sunday afternoon', 'Every Saturday morning', 'Once a month', 'After school every day'], a: 1,
-        e: '<p>Câu 2 của đoạn: "<i>Every Saturday morning</i>, he and other members… pick up rubbish in the park". Dạng câu hỏi chi tiết: tìm từ khoá "pick up rubbish" trong bài.</p>' },
-      { t: RD, src: NEW, ic: '📚', passage: READ1, q: 'What did the club do last month?',
-        o: ['They planted trees in the mountains.', 'They collected old books and sent them to a village library.', 'They sold old books to raise money.', 'They built a library near Minh\'s school.'], a: 1,
-        e: '<p>"Last month, the club <i>collected 200 old books and sent them to a village library</i> in the mountains."</p>' },
-      { t: RD, src: NEW, ic: '🌳', passage: READ1, q: 'The word "<u>rewarding</u>" in the passage is CLOSEST in meaning to',
-        o: ['boring', 'expensive', 'satisfying and worthwhile', 'difficult'], a: 2,
-        e: '<p>Câu có cấu trúc "not always easy, <b>but</b> it is very rewarding" → "but" báo hiệu nghĩa tích cực, đối lập với "not easy". rewarding = mang lại sự hài lòng, đáng làm.</p>' },
-      { t: RD, src: NEW, ic: '🌳', passage: READ1, q: 'Which of the following is NOT mentioned as something Minh gets from volunteering?',
-        o: ['Working in a team', 'Making new friends', 'Caring about other people', 'Earning pocket money'], a: 3,
-        e: '<p>Bài nhắc: work in a team, made many new friends, care about other people. Không có ý kiếm tiền tiêu vặt. Với câu NOT mentioned, hãy gạch bỏ lần lượt các ý có trong bài.</p>' },
-      { t: RD, src: NEW, ic: '🍎', passage: READ2, q: 'What is the main idea of the passage?',
-        o: ['Football players eat a lot.', 'Our bodies need the right amount of calories from food to stay healthy.', 'Computers make people tired.', 'Sleeping does not need energy.'], a: 1,
-        e: '<p>Ý chính bao quát cả đoạn: calo là năng lượng từ thức ăn, mỗi người cần lượng khác nhau, thừa hay thiếu đều không tốt → cần ăn cân bằng. Các phương án khác chỉ là chi tiết nhỏ hoặc sai.</p>' },
-      { t: RD, src: NEW, ic: '🍎', passage: READ2, q: 'According to the passage, what may happen if we eat more calories than our body uses?',
-        o: ['We may feel weak.', 'We may put on weight.', 'We may get a sunburn.', 'We may sleep less.'], a: 1,
-        e: '<p>"If we eat more calories than our body uses, we may <b>put on weight</b>."</p>' },
-      { t: RD, src: NEW, ic: '🍎', passage: READ2, q: 'The word "<u>few</u>" in the passage is OPPOSITE in meaning to',
-        o: ['little', 'many', 'some', 'less'], a: 1,
-        e: '<p>few (ít, dùng với danh từ đếm được như calories) ↔ <b>many</b> (nhiều).</p>' },
-      { t: RD, src: NEW, ic: '🪧', q: 'What does the notice say?',
-        f: '<div style="display:flex;justify-content:center"><div style="border:4px solid var(--ink);border-radius:12px;padding:12px 22px;text-align:center;font-family:var(--font-display);max-width:260px"><div style="font-size:1.5rem;font-weight:800">ART CLUB</div><div style="font-size:1.05rem">New members welcome!</div><div style="font-size:.9rem;color:var(--muted)">4 p.m. every Friday · Room 12</div></div></div>',
-        o: ['The art club needs teachers.', 'If you like drawing, you can join the club on Friday afternoons.', 'The art club is closed on Fridays.', 'Only old members can come to Room 12.'], a: 1,
-        e: '<p>"New members welcome" = chào đón thành viên mới; "4 p.m. every Friday" = 4 giờ chiều thứ Sáu hằng tuần. Dạng bài biển báo: dịch từng dòng rồi so khớp ý, cẩn thận với phương án thêm thông tin không có (needs teachers, closed).</p>' },
-
-      /* ---------- NGHE (đọc bằng giọng máy) ---------- */
-      { t: LS, src: NEW, ic: '🎧', listen: 'Hi, I am Tom. My hobby is making models. I started it when I was eight. I usually spend two hours on it every weekend. I like it because it makes me patient.',
-        q: 'Bấm nút để nghe. <b>How long does Tom spend on his hobby every weekend?</b>',
-        o: ['One hour', 'Two hours', 'Eight hours', 'Three hours'], a: 1,
-        e: '<p><b>Script:</b> "Hi, I\'m Tom. My hobby is making models. I started it when I was eight. I usually spend <b>two hours</b> on it every weekend. I like it because it makes me patient."</p><p>Bẫy: số "eight" là tuổi Tom bắt đầu, không phải số giờ.</p>' },
-      { t: LS, src: NEW, ic: '🎧', listen: 'Hi, I am Tom. My hobby is making models. I started it when I was eight. I usually spend two hours on it every weekend. I like it because it makes me patient.',
-        q: 'Nghe lại đoạn trên. <b>Why does Tom like his hobby?</b>',
-        o: ['It makes him patient.', 'It is cheap.', 'He can do it with friends.', 'It helps him sleep well.'], a: 0,
-        e: '<p>"I like it <b>because it makes me patient</b>." – patient = kiên nhẫn. Câu hỏi Why → nghe từ "because".</p>' },
-      { t: LS, src: NEW, ic: '🩺', listen: 'Doctor: What is the matter, Mai? Mai: I have a sore throat and a runny nose. Doctor: I think you have a cold. Drink plenty of warm water, eat more fruit and get enough sleep.',
-        q: 'Bấm nút để nghe. <b>What advice does the doctor give Mai?</b>',
-        o: ['Eat more sweets and stay up late', 'Drink warm water, eat more fruit and get enough sleep', 'Go swimming every day', 'Wear a sun hat'], a: 1,
-        e: '<p><b>Script:</b> "…I think you have a cold. <b>Drink plenty of warm water, eat more fruit and get enough sleep.</b>"</p><p>Từ vựng: sore throat = đau họng, runny nose = sổ mũi, have a cold = bị cảm.</p>' },
-      { t: LS, src: NEW, ic: '🏥', listen: 'Last summer, Lan volunteered at a children\'s hospital. She read stories to sick children three times a week. She also helped the nurses tidy the rooms.',
-        q: 'Bấm nút để nghe. <b>How often did Lan read stories to sick children?</b>',
-        o: ['Once a week', 'Twice a week', 'Three times a week', 'Every day'], a: 2,
-        e: '<p><b>Script:</b> "Last summer, Lan volunteered at a children\'s hospital. She read stories to sick children <b>three times a week</b>. She also helped the nurses tidy the rooms."</p>' },
-
-      /* ---------- VIẾT CÂU ---------- */
-      { t: WR, src: R1, ic: '✏️', q: 'Rewrite without changing the meaning: <i>He spends hours researching and learning about the history of each piece in his stamp collection.</i> (takes)',
-        o: ['It takes him hours to research and learn about the history of each piece in his stamp collection.', 'He takes hours researching and learning about the history of each piece.', 'It takes him hours researching and learning about the history.', 'It took his hours to research about the history.'], a: 0,
-        e: '<div class="key">S + spend(s) + time + V-ing  =  It takes + O + time + to V</div><p>"He spends" (hiện tại) → "It <b>takes him</b>"; V-ing → <b>to V</b>.</p>' },
-      { t: WR, src: R2, ic: '✏️', q: 'Rewrite: <i>My mum thinks arranging flowers is difficult.</i> (finds)',
-        o: ['My mum finds arranging flowers difficult.', 'My mum finds arranging flowers difficultly.', 'My mum finds that arrange flowers difficult.', 'My mum is finding arranging flowers is difficult.'], a: 0,
-        e: '<div class="key">S + find + V-ing / N + adj</div><p>Sau "find + tân ngữ" dùng <b>tính từ</b> (difficult), không dùng trạng từ.</p>' },
-      { t: WR, src: R1, ic: '✏️', q: 'Rewrite: <i>I eat less junk food because I don\'t want to put on weight.</i> (avoid)',
-        o: ['I avoid junk food because I don\'t want to put on weight.', 'I eat less junk food to avoid putting on weight.', 'I eat less junk food to avoid put on weight.', 'I avoid to eat junk food to put on weight.'], a: 1,
-        e: '<p><b>avoid + V-ing</b> = tránh làm gì. "to avoid putting on weight" = để tránh tăng cân, giữ nguyên ý "ăn ít đồ ăn vặt".</p><p>Phương án A đổi nghĩa ("tránh hẳn" thay vì "ăn ít hơn").</p>' },
-      { t: WR, src: R1, ic: '✏️', q: 'Rewrite: <i>Let\'s join a program that helps the elderly!</i> (Why)',
-        o: ['Why don\'t we join a program that helps the elderly?', 'Why don\'t we to join a program that helps the elderly?', 'Why we don\'t join a program that helps the elderly?', 'Why do we join a program that helps the elderly?'], a: 0,
-        e: '<div class="key">Let\'s + V = Why don\'t we + V?</div><p>Sau "Why don\'t we" là động từ nguyên mẫu không "to".</p>' },
-      { t: WR, src: R2, ic: '✏️', q: 'Rewrite: <i>If everyone doesn\'t throw rubbish into the right bin, our classroom will be dirty and untidy.</i> (Unless)',
-        o: ['Unless everyone throws rubbish into the right bin, our classroom will be dirty and untidy.', 'Unless everyone doesn\'t throw rubbish into the right bin, our classroom will be dirty.', 'Unless everyone throw rubbish into the right bin, our classroom is dirty.', 'Unless everyone threw rubbish into the right bin, our classroom will be dirty and untidy.'], a: 0,
-        e: '<div class="key">Unless = If … not</div><p>Đã có "Unless" thì bỏ "not"; everyone là chủ ngữ số ít → <b>throws</b>.</p>' },
-      { t: WR, src: R2, ic: '✏️', q: 'Rewrite: <i>My daughter detests making pottery.</i> (enjoy)',
-        o: ['My daughter enjoys making pottery.', 'My daughter doesn\'t enjoy making pottery.', 'My daughter doesn\'t enjoy to make pottery.', 'My daughter isn\'t enjoy making pottery.'], a: 1,
-        e: '<p>detest = rất ghét → viết lại bằng enjoy phải dùng <b>phủ định</b>: doesn\'t enjoy + V-ing.</p>' },
-      { t: WR, src: R2, ic: '✏️', q: 'Complete the sentence: <i>mother / like / listen / classical music.</i>',
-        o: ['My mother likes listening to classical music.', 'My mother like listen classical music.', 'My mother likes listen to classical music.', 'My mother liking to listen classical music.'], a: 0,
-        e: '<p>Chủ ngữ số ít → <b>likes</b>; like + <b>V-ing</b>; listen <b>to</b> sth.</p>' },
-      { t: WR, src: R2, ic: '✏️', q: 'Complete the sentence: <i>John / keen / make / model / free time.</i>',
-        o: ['John is keen on making models in his free time.', 'John keens on making models in his free time.', 'John is keen in make models in free time.', 'John is keen on make models at his free time.'], a: 0,
-        e: '<div class="key">be keen on + V-ing</div><p>"in his free time" = vào thời gian rảnh.</p>' }
+      /* ---------- BỔ SUNG: NGỮ PHÁP ---------- */
+      { t: LG, src: NEW, ic: '⚖️', q: 'Comedies aren\'t ___ exciting as action films.', o: ['so', 'as', 'more', 'than'], a: 1,
+        hint: 'Cấu trúc so sánh ngang bằng: (not) as + adj + as.', e: '<p>(not) <b>as</b> + tính từ + as. Câu này chính là câu VII.2 trong đề.</p>' },
+      { t: LG, src: NEW, ic: '⚖️', q: 'The first university of Viet Nam was different ___ other universities in the world.', o: ['from', 'with', 'as', 'to than'], a: 0,
+        hint: 'different + giới từ nào?', e: '<p><b>different from</b> = khác với. Còn <b>the same as</b> = giống với.</p>' },
+      { t: LG, src: NEW, ic: '🎶', q: 'I am really fond ___ listening to pop ballad songs.', o: ['in', 'of', 'on', 'with'], a: 1,
+        hint: 'be fond ___ + V-ing; be interested ___ + V-ing.', e: '<p>be fond <b>of</b> + V-ing; be interested <b>in</b> + V-ing; be keen <b>on</b> + V-ing.</p>' },
+      { t: LG, src: NEW, ic: '🎭', q: 'How about ___ to see the water puppet show this Saturday night?', o: ['go', 'to go', 'going', 'goes'], a: 2,
+        hint: 'Sau How about / What about là dạng nào của động từ?', e: "<p>How about + <b>V-ing</b>. Câu gốc: Let's go to see… → How about <b>going</b> to see…?</p>" },
+      { t: LG, src: NEW, ic: '🍜', q: 'How much ___ a bowl of noodles cost?', o: ['is', 'do', 'does', 'are'], a: 2,
+        hint: 'Câu hỏi với động từ thường "cost", chủ ngữ số ít "a bowl".', e: '<p>How much <b>does</b> + chủ ngữ số ít + cost? = How much is + chủ ngữ số ít?</p>' },
+      { t: LG, src: NEW, ic: '🥚', q: 'How ___ eggs do you need to make the cake?', o: ['much', 'many', 'any', 'some'], a: 1,
+        hint: 'eggs là danh từ đếm được số nhiều.', e: '<p>How <b>many</b> + danh từ đếm được số nhiều; How <b>much</b> + danh từ không đếm được (milk, sugar, rice).</p>' },
+      { t: LG, src: NEW, ic: '☕', q: 'Would you like ___ sugar in your coffee?', o: ['some', 'any', 'many', 'a'], a: 0,
+        hint: 'Câu mời lịch sự dùng "some" dù là câu hỏi.', e: '<p>Lời mời <b>Would you like some…?</b>. "sugar" không đếm được nên không dùng a/many. Câu VIII.2: Would you like some sugar in your coffee?</p>' },
+      { t: LG, src: NEW, ic: '🕖', q: 'Classes at my school start ___ 7 o\'clock ___ the morning.', o: ['at – in', 'in – at', 'on – in', 'at – on'], a: 0,
+        hint: '<b>at</b> + giờ; <b>in</b> + buổi (the morning), tháng, năm; <b>on</b> + thứ, ngày.', e: '<p><b>at</b> 7 o\'clock, <b>in</b> the morning. Ghi nhớ: on Monday, in September, at night.</p>' },
+      { t: LG, src: NEW, ic: '🥪', q: 'I ___ a sandwich and a bottle of milk for breakfast this morning.', o: ['have', 'had', 'has', 'am having'], a: 1,
+        hint: '"this morning" khi nói về bữa sáng <b>đã ăn xong</b>.', e: '<p>Bữa sáng đã xong → quá khứ đơn <b>had</b>. Không viết "in this morning" (bỏ "in").</p>' }
+    ],
+    essays: [
+      { t: WR, src: 'Phần VII', ic: '✍️', kind: 'build', q: 'Rewrite the following sentences based on the given words. Bấm các ô chữ theo đúng thứ tự để ghép câu.',
+        items: [
+          { q: '1. I really like listening to pop ballad songs. (fond)', clue: 'be fond of + V-ing', a: 'I am really fond of listening to pop ballad songs.' },
+          { q: '2. I think action films are more exciting than comedies. (as)', clue: 'Đảo chủ ngữ: Comedies … not as … as', a: "Comedies aren't as exciting as action films.", why: 'Bản làm: "Comedy isn\'t as exiting…" → phải dùng số nhiều Comedies aren\'t và viết đúng exciting.' },
+          { q: "3. This year's music festival is different from last year's. (same)", clue: "not the same as", a: "This year's music festival isn't the same as last year's.", why: 'Bản làm thiếu "the": isn\'t <b>the</b> same as.' },
+          { q: '4. How much is a bowl of noodles? (cost)', clue: 'How much does … cost?', a: 'How much does a bowl of noodles cost?' },
+          { q: '5. The first university of Viet Nam was not the same as other universities in the world. (different)', clue: 'different from', a: 'The first university of Viet Nam was different from other universities in the world.' },
+          { q: "6. Let's go to see the water puppet show this Saturday night! (How about)", clue: 'How about + V-ing … ?', a: 'How about going to see the water puppet show this Saturday night?' },
+          { q: '7. Teenagers really enjoy taking part in sports activities after school. (interested)', clue: 'be interested in + V-ing', a: 'Teenagers are really interested in taking part in sports activities after school.' }
+        ],
+        a: '<p>Mẹo: sau giới từ (of, in, about) dùng V-ing; "not the same as" và "different from" có nghĩa tương đương.</p>' },
+      { t: WR, src: 'Phần VIII', ic: '🧩', kind: 'build', q: 'Write complete sentences, using the given words and phrases. Bấm các ô chữ theo đúng thứ tự.',
+        items: [
+          { q: '1. What time / classes / start?', clue: 'Hiện tại đơn, chủ ngữ số nhiều → do', a: 'What time do classes start?' },
+          { q: '2. Would / you / like / sugar / coffee / ?', clue: 'Would you like some … in …?', a: 'Would you like some sugar in your coffee?', why: 'Bản làm viết "Would do you like sugar of coffee" – sai: không thêm "do"; cần "some" và giới từ "in".' },
+          { q: '3. When / I / listen / music / I / feel / relax / happy.', clue: 'listen to; feel + tính từ (relaxed)', a: 'When I listen to music, I feel relaxed and happy.', why: 'Bản làm viết "relax" (động từ) – sau feel cần tính từ <b>relaxed</b>.' },
+          { q: '4. What / kind / music / Andrew / like?', clue: 'What kind of … does … like?', a: 'What kind of music does Andrew like?', why: 'Bản làm thiếu trợ động từ <b>does</b>.' },
+          { q: '5. I / have / sandwich / and / bottle / milk / breakfast / this morning.', clue: 'Quá khứ đơn (đã ăn sáng xong)', a: 'I had a sandwich and a bottle of milk for breakfast this morning.', why: 'Bản làm: "I have sandwich…in this morning" – cần <b>had</b>, mạo từ <b>a</b>, bỏ "in".' }
+        ],
+        a: '<p>Kiểm tra 4 điểm khi viết câu từ gợi ý: thì của động từ, trợ động từ (do/does), mạo từ (a/an/some), giới từ (to, of, in, for).</p>' }
     ]
   };
+  /* Đảo vị trí phương án ở phần bổ sung (cố định) để đáp án phân bố đều A–D */
+  QZ.subjects.anh.questions.forEach((q, i) => {
+    if (q.src !== NEW || !q.o || q.t === PH) return;
+    const n = q.o.length, k = (i * 3 + 2) % n, rot = (arr) => arr.map((_, j) => arr[(j - k + n) % n]);
+    q.o = rot(q.o); if (q.why) q.why = rot(q.why); q.a = (q.a + k) % n;
+  });
 })();

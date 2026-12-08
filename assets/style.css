@@ -510,3 +510,56 @@ mark.hl { color: inherit; cursor: pointer; }
 .listen-count { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .script { background: var(--paper); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; }
 .script p { margin: 3px 0; }
+
+/* ===================== BÁO CÁO SAU THI THỬ ===================== */
+.res-grid.three { grid-template-columns: repeat(3, 1fr); }
+.res-grid b.r { color: var(--bad); } .res-grid b.g { color: var(--muted); }
+.modal .score { font-family: var(--font-display); font-size: 1.4rem; color: var(--ok); }
+.tab-rep { border-color: var(--c); }
+.report { display: flex; flex-direction: column; gap: 16px; padding-block: 12px 48px; }
+.rep-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; animation: rise .35s ease both; min-width: 0; }
+.rep-card h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.2rem; }
+.rep-card h3 small { font-family: var(--font-body); font-size: .78rem; color: var(--muted); font-weight: 500; margin-left: 6px; }
+.rep-sum { display: grid; grid-template-columns: auto 1fr; gap: 14px 20px; align-items: center; }
+.rep-score { width: 110px; height: 110px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: conic-gradient(var(--ok) calc(var(--p, 0) * 1%), var(--soft) 0); border: 8px solid var(--soft); }
+.rep-score b { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--ok); } .rep-score small { color: var(--muted); font-size: .75rem; }
+.rep-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rep-nums div { border-radius: 12px; padding: 10px; text-align: center; }
+.rep-nums b { display: block; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.1; }
+.rep-nums small { font-size: .8rem; font-weight: 600; }
+.rep-nums .ok { background: var(--ok-bg); color: var(--ok); } .rep-nums .bad { background: var(--bad-bg); color: var(--bad); } .rep-nums .skip { background: var(--soft); color: var(--muted); }
+.rep-meta { grid-column: 1 / -1; font-size: .88rem; color: var(--muted); }
+.rep-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.perfect { font-weight: 800; color: var(--ok); }
+@media (max-width: 560px) { .rep-sum { grid-template-columns: 1fr; justify-items: center; } .rep-nums { width: 100%; } }
+.rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.rg { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums; padding: 0; transition: transform .12s; }
+.rg:hover { transform: scale(1.08); }
+.rg.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.rg.bad { background: var(--bad); border-color: var(--bad); color: #fff; animation: pop .4s ease both; }
+.rg.skip { color: var(--muted); border-style: dashed; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+.rep-table th { text-align: left; font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); }
+.rep-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rep-table tr.need td:first-child { border-left: 4px solid var(--bad); } .rep-table tr.mid td:first-child { border-left: 4px solid var(--amber); } .rep-table tr.good td:first-child { border-left: 4px solid var(--ok); }
+.mini-bar { height: 8px; border-radius: 99px; background: var(--bad-bg); overflow: hidden; margin-bottom: 3px; max-width: 160px; }
+.mini-bar i { display: block; height: 100%; background: var(--ok); }
+.lvl { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.lvl.need { background: var(--bad-bg); color: var(--bad); } .lvl.mid { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); } .lvl.good { background: var(--ok-bg); color: var(--ok); }
+.qlink { border: 1.5px solid var(--bad); background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 1px 8px; margin: 2px 3px 2px 0; font-weight: 700; cursor: pointer; font-size: .82rem; }
+.qlink.skip { border-color: var(--line); background: var(--soft); color: var(--muted); border-style: dashed; }
+.focus { border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--paper); }
+.focus.need { border-left: 5px solid var(--bad); } .focus.mid { border-left: 5px solid var(--amber); } .focus.good { border-left: 5px solid var(--ok); }
+.focus-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.muted-s { color: var(--muted); font-size: .82rem; }
+.focus-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.focus-list li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; overflow-wrap: anywhere; }
+.fl-q { font-size: .92rem; }
+.fl-ans { margin: 5px 0; font-size: .85rem; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 7px; font-weight: 600; }
+.tag.bad { background: var(--bad-bg); color: var(--bad); } .tag.ok { background: var(--ok-bg); color: var(--ok); } .tag.skip { background: var(--soft); color: var(--muted); }
+.fl-tip { font-size: .86rem; color: var(--muted); background: color-mix(in srgb, var(--amber) 8%, transparent); border-radius: 8px; padding: 5px 9px; }
+.retry-bar { background: var(--bad-bg); color: var(--bad); border-radius: 12px; padding: 8px 14px; margin-bottom: 10px; font-size: .92rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.retry-bar .linkbtn { margin-left: auto; color: var(--bad); font-weight: 700; }
+.rep-score { width: 124px; height: 124px; border: none; background: radial-gradient(circle, var(--card) 0 60%, transparent 61%), conic-gradient(var(--ok) calc(var(--p, 0) * 1%), var(--bad-bg) 0); }
+.rep-score b { font-size: 1.9rem; }

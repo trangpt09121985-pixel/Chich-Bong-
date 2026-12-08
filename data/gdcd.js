@@ -1,78 +1,94 @@
-/* MÔN GDCD 7 – Bài 1: Tự hào về truyền thống quê hương · Bài 2: Quan tâm, cảm thông và chia sẻ · Bài 3: Học tập tự giác, tích cực */
+/* GDCD 7 – CUỐI HỌC KÌ I: Bài 1 → Bài 6 (tiết 1) */
 window.QZ = window.QZ || { subjects: {} };
 (function () {
-  const B1 = 'Truyền thống quê hương', B2 = 'Quan tâm, chia sẻ', B3 = 'Học tập tự giác';
-  const D1 = 'Dạng 1 · Nhiều lựa chọn', D2 = 'Dạng 2 · Đúng/Sai', TL = 'Từ câu hỏi ôn tập';
-  const INFO = '<p>Trường của K xây dựng góc cộng đồng "Không gian văn hoá dân tộc Thái". Là một học sinh dân tộc Thái, K rất tự hào và cùng các thầy cô vẽ trang trí những hoạ tiết đặc trưng, ủng hộ một số đồ dùng, trang phục truyền thống của người dân tộc Thái. Tuy nhiên, bạn T cùng lớp cho rằng có một không gian như vậy trong trường là không phù hợp.</p><p><i>Nguồn: Trích câu c, Bài tập 4 trang 6 SBT GDCD 7 – Bộ sách Kết nối tri thức với cuộc sống.</i></p>';
+  const B1 = 'Truyền thống quê hương', B2 = 'Quan tâm, chia sẻ', B3 = 'Học tập tự giác', B4 = 'Giữ chữ tín', B5 = 'Di sản văn hoá', B6 = 'Tâm lí căng thẳng';
+  const D1 = 'Dạng 1', D2 = 'Dạng 2 · Đúng/Sai';
+  const G = (...li) => '<ol class="step-guide">' + li.map(x => `<li>${x}</li>`).join('') + '</ol>';
+  const BAC = '<p>Năm 1941, khi đang hoạt động bí mật tại Pác Bó (Cao Bằng), trước lúc lên đường đi công tác xa, Bác Hồ gặp một em bé dân tộc Nùng. Em bé lễ phép nhờ Bác khi nào về thì mua tặng em một chiếc vòng bạc. Gần hai năm sau, sau nhiều chuyến đi gian khổ và bận rộn việc nước, Bác trở lại Pác Bó và trao tận tay em bé chiếc vòng bạc mới tinh đúng như lời đã hẹn năm xưa. Khi mọi người xung quanh tỏ vẻ bất ngờ vì Bác vẫn nhớ chuyện nhỏ ấy giữa bộn bề công việc, Bác nhẹ nhàng chia sẻ rằng đã hứa với trẻ nhỏ thì nhất định phải làm được, bởi có như vậy các cháu mới tin lời người lớn.</p><p><i>(Kể theo câu chuyện "Chiếc vòng bạc", sách "Bác Hồ và những bài học về đạo đức, lối sống dành cho học sinh", NXB Giáo dục Việt Nam)</i></p>';
 
   QZ.subjects.gdcd = {
     name: 'GDCD 7', short: 'GDCD',
-    tagline: 'Truyền thống quê hương, quan tâm – chia sẻ, học tập tự giác',
-    topics: [B1, B2, B3],
+    tagline: 'Truyền thống quê hương → Ứng phó với tâm lí căng thẳng (Bài 1 – 6)',
+    topics: [B1, B2, B3, B4, B5, B6],
     scope: [
-      { h: 'Bài 1. Tự hào về truyền thống quê hương', items: [
-        'Truyền thống quê hương: giá trị tốt đẹp do người dân quê hương sáng tạo, lưu truyền từ đời này sang đời khác.',
-        'Ví dụ: yêu nước, cần cù lao động, hiếu học, đoàn kết, nghề thủ công (gốm Bát Tràng, cốm Vòng, lụa Vạn Phúc…), lễ hội.',
-        'Học sinh: tìm hiểu, trân trọng, tham gia giữ gìn và giới thiệu truyền thống quê hương; phê phán việc làm xúc phạm, làm tổn hại truyền thống.'] },
-      { h: 'Bài 2. Quan tâm, cảm thông và chia sẻ', items: [
-        'Biểu hiện: hỏi han, động viên, giúp đỡ người gặp khó khăn; lắng nghe, thấu hiểu; quyên góp, tham gia hoạt động thiện nguyện.',
-        'Ý nghĩa: giúp người được quan tâm vượt khó; gắn kết mọi người; người biết chia sẻ được yêu quý, tôn trọng.',
-        'Tục ngữ: "Lá lành đùm lá rách", "Nhường cơm sẻ áo", "Thương người như thể thương thân".'] },
-      { h: 'Bài 3. Học tập tự giác, tích cực', items: [
-        'Biểu hiện: xác định đúng mục đích học tập; tự lập kế hoạch; chủ động, kiên trì, không cần nhắc nhở; hăng hái phát biểu; tự tìm phương pháp phù hợp.',
-        'Ý nghĩa: tiến bộ trong học tập, rèn tính kỉ luật, tự lập, được thầy cô và bạn bè quý mến.',
-        'Phê phán: lười học, học đối phó, nghỉ học đi chơi, chép bài của bạn.'] },
-      { h: 'Tự luận', items: ['Xem lại các bài tập giải quyết tình huống tương ứng với nội dung bài 1, 2, 3 SGK.', 'Câu 3 ôn tập: liệt kê 5 việc làm cụ thể để học tập tự giác, tích cực.'] }
+      { h: 'Bài học (Bài 1 → Bài 6 tiết 1)', items: ['Bài 1: Tự hào về truyền thống quê hương.', 'Bài 2: Quan tâm, cảm thông và chia sẻ.', 'Bài 3: Học tập tự giác, tích cực.', 'Bài 4: Giữ chữ tín.', 'Bài 5: Bảo tồn di sản văn hoá.', 'Bài 6: Ứng phó với tâm lí căng thẳng (tiết 1).'] },
+      { h: 'Câu hỏi ôn tập', items: ['Câu 1: Chữ tín là gì? Biểu hiện, ý nghĩa của giữ chữ tín.', 'Câu 2: Di sản văn hoá là gì? Quy định của pháp luật về quyền và nghĩa vụ của tổ chức, cá nhân đối với di sản văn hoá. Trách nhiệm của học sinh.', 'Câu 3: Biểu hiện của cơ thể khi bị căng thẳng.'],
+        tip: 'Tự luận: xem lại các bài tập giải quyết tình huống trong SGK từ bài 1 đến bài 5.' }
     ],
     questions: [
-      { t: B1, src: D1, ic: '🏮', q: 'Sự tự tin, hãnh diện về những giá trị mà người dân ở quê hương đã sáng tạo ra và được lưu truyền từ thế hệ này sang thế hệ khác là tự hào về',
-        o: ['truyền thống quê hương', 'truyền thống gia đình', 'truyền thống dòng họ', 'truyền thống dân tộc'], a: 0,
-        e: '<p>Từ khoá: giá trị do <b>người dân ở quê hương</b> sáng tạo và lưu truyền → <b>truyền thống quê hương</b>. Truyền thống gia đình, dòng họ có phạm vi hẹp hơn; truyền thống dân tộc có phạm vi cả nước.</p>' },
-      { t: B1, src: D1, ic: '🏺', q: 'Làng quê của bạn H có nghề gốm truyền thống. H thường dành thời gian rảnh học kĩ thuật nặn gốm từ các nghệ nhân, mong sau này quảng bá sản phẩm của quê hương. Khi bố mẹ khuyên H chỉ tập trung học văn hoá để theo ngành khác, H nhẹ nhàng giải thích mong muốn gìn giữ và quảng bá gốm quê mình. Việc làm của H thể hiện nhận thức đúng đắn nào?',
-        o: ['Biết trân trọng, giữ gìn và có ý thức tiếp nối giá trị văn hoá truyền thống của quê hương', 'Kiên định, luôn đặt sự nghiệp cá nhân lên trên định hướng của gia đình', 'Ý thức rõ trách nhiệm cá nhân trong việc xây dựng và bảo vệ gia đình', 'Đề cao lựa chọn ngành nghề theo sở thích cá nhân thay vì nhu cầu của xã hội'], a: 0,
-        e: '<p>H học nghề gốm để <b>gìn giữ và quảng bá</b> sản phẩm quê hương → trân trọng và tiếp nối truyền thống.</p><p>H vẫn <i>nhẹ nhàng giải thích</i> với bố mẹ, không coi thường ý kiến gia đình, nên B sai.</p>' },
-      { t: B2, src: D1, ic: '🤗', q: 'Hành động nào dưới đây thể hiện sự quan tâm, cảm thông, chia sẻ?',
-        o: ['Giúp đỡ người khác khi thấy việc đó đem lại lợi ích cho bản thân', 'Tự giác hoàn thành tốt các nhiệm vụ học tập mà không cần nhắc nhở', 'Khích lệ, động viên, an ủi khi bạn bè, người thân gặp khó khăn', 'Thẳng thắn nhận lỗi và sửa chữa khi bản thân mắc phải sai lầm'], a: 2,
-        e: '<ul><li>A: giúp vì <b>lợi ích của mình</b> là vụ lợi, không phải quan tâm thật lòng.</li><li>B: biểu hiện học tập tự giác (Bài 3).</li><li>D: biểu hiện trung thực, dũng cảm nhận lỗi.</li><li><b>C</b>: hướng tới người đang khó khăn → quan tâm, cảm thông, chia sẻ.</li></ul>' },
-      { t: B2, src: D1, ic: '🍚', q: 'Câu tục ngữ nào dưới đây nói về sự chia sẻ?',
-        o: ['Nhường cơm sẻ áo', 'Uống nước nhớ nguồn', 'Học ăn, học nói, học gói, học mở', 'Lửa thử vàng, gian nan thử sức'], a: 0,
-        e: '<ul><li><b>Nhường cơm sẻ áo</b>: chia cho người khác cả miếng ăn, cái mặc → chia sẻ.</li><li>Uống nước nhớ nguồn: lòng biết ơn.</li><li>Học ăn, học nói…: học cách ứng xử.</li><li>Lửa thử vàng…: thử thách giúp con người trưởng thành.</li></ul>' },
-      { t: B3, src: D1, ic: '📚', q: 'Nội dung nào dưới đây <b>không</b> là biểu hiện của học tập tự giác, tích cực?',
-        o: ['Xác định đúng mục đích học tập', 'Luôn cố gắng, kiên trì trong học tập', 'Hăng hái phát biểu xây dựng bài', 'Thường xuyên nghỉ học để đi chơi'], a: 3,
-        e: '<p>Nghỉ học để đi chơi là biểu hiện của <b>lười học</b>, trái với học tập tự giác. Ba phương án còn lại đều là biểu hiện tích cực.</p>' },
-      { t: B3, src: D1, ic: '🗓️', q: 'Nhận thấy mình còn yếu kĩ năng làm bài tập nhóm và ghi nhớ kiến thức, bạn M (lớp 7) chủ động lập thời khoá biểu cá nhân, tự phân bổ thời gian ôn luyện hợp lí và tìm phương pháp học phù hợp. Việc làm của M là biểu hiện của',
-        o: ['Học tập tự giác, tích cực', 'Tính tự trọng và tinh thần trung thực', 'Sự giản dị và lối sống tự giác', 'Lòng nhân ái và sự tích cực'], a: 0,
-        e: '<p>M <b>tự nhận ra</b> điểm yếu, <b>tự lập kế hoạch</b>, <b>chủ động</b> tìm cách học → học tập tự giác, tích cực.</p>',
-        ef: ['flow', ['Tự nhận ra điểm yếu', 'Lập thời khoá biểu', 'Phân bổ thời gian', 'Tìm phương pháp phù hợp']] },
-      { t: B3, src: D1, ic: '✏️', q: 'Việc làm nào dưới đây là biểu hiện của thái độ học tập tự giác và tích cực?',
-        o: ['Luôn ghi chép lại đầy đủ lời giải của thầy cô và học thuộc lòng để làm bài', 'Tích cực tham gia các hoạt động phong trào và văn nghệ của trường, lớp', 'Luôn giữ thái độ tôn trọng, lễ phép và biết ơn đối với các thầy cô giáo', 'Tự lập kế hoạch ôn tập và chủ động đào sâu kiến thức khi gặp bài tập khó'], a: 3,
-        e: '<ul><li>A: học thuộc lời giải là học thụ động.</li><li>B: tích cực hoạt động phong trào, không phải học tập.</li><li>C: biểu hiện tôn sư trọng đạo.</li><li><b>D</b>: tự lập kế hoạch + chủ động đào sâu → tự giác, tích cực.</li></ul>' },
-      { t: B2, src: D1, ic: '♿', q: 'Lúc rảnh rỗi, N thường sang nhà dạy V học vì bạn V là người khuyết tật, không thể đến trường được. Việc làm của N thể hiện bạn là người có đức tính nào?',
-        o: ['Quan tâm, cảm thông, chia sẻ', 'Chí công vô tư', 'Tôn trọng sự thật', 'Bảo vệ lẽ phải'], a: 0,
-        e: '<p>N hiểu hoàn cảnh khó khăn của V (cảm thông) và dành thời gian giúp bạn học (chia sẻ) → <b>quan tâm, cảm thông, chia sẻ</b>.</p>' },
-      { t: B1, src: D1, ic: '🌾', q: 'Câu ca dao <i>"Cốm Vòng thơm mãi bàn tay / Đi xa Hà Nội nhớ ngày cốm thơm"</i> thể hiện truyền thống nào của làng Vòng?',
-        o: ['Truyền thống làm nón lá', 'Truyền thống mây, tre đan', 'Truyền thống làm lụa', 'Truyền thống làm cốm'], a: 3,
-        e: '<p>Làng Vòng (nay thuộc phường Dịch Vọng, Hà Nội) nổi tiếng với nghề <b>làm cốm</b> từ lúa nếp non, đặc sản mùa thu của Hà Nội.</p>' },
-      { t: B1, src: D1, ic: '🧳', q: 'Việc làm nào dưới đây góp phần quảng bá các giá trị truyền thống của quê hương?',
-        o: ['Phát triển du lịch văn hoá cộng đồng tại quê hương', 'Sửa đổi các nghi lễ truyền thống cho phù hợp với thị hiếu du khách', 'Sưu tầm, cất giữ cổ vật quý của quê hương tại nhà riêng', 'Giới thiệu phóng đại về các dịp lễ hội truyền thống của quê hương'], a: 0,
-        e: '<ul><li><b>A</b>: du khách được trải nghiệm trực tiếp văn hoá địa phương → quảng bá đúng cách.</li><li>B: làm sai lệch giá trị truyền thống.</li><li>C: cổ vật nên được bảo tồn, trưng bày cho cộng đồng.</li><li>D: phóng đại là thiếu trung thực.</li></ul>' },
-      { t: B1, src: D2, ic: '🎎', type: 'tf', passage: INFO, q: 'Đọc thông tin và chọn Đúng hoặc Sai cho mỗi ý.',
+      { t: B1, src: D1, ic: '🏮', q: 'Câu 1. Khi đi tham quan lễ hội truyền thống ở địa phương, thấy một số người vứt rác bừa bãi và chen lấn gây mất trật tự, em sẽ chọn phương án nào để giữ gìn nét đẹp truyền thống quê hương?',
+        o: ['Quay phim tỏ thái độ không đồng tình để đăng mạng xã hội nhằm thu hút tương tác', 'Coi như chưa nhìn thấy gì vì cho rằng việc giữ gìn vệ sinh không phải việc của mình', 'Nhắc nhở nhẹ nhàng mọi người giữ gìn vệ sinh chung và báo cho ban tổ chức khi cần thiết', 'Tỏ thái độ và tranh cãi gay gắt để yêu cầu những người đó làm theo ý mình'], a: 2,
+        hint: 'Cách ứng xử tốt nhất: <b>có trách nhiệm</b> nhưng <b>lịch sự</b>, <b>đúng mực</b>, không gây thêm mâu thuẫn.',
+        e: '<p>Nhắc nhở nhẹ nhàng và báo ban tổ chức là cách vừa có trách nhiệm vừa tôn trọng người khác, góp phần giữ nét đẹp lễ hội.</p>',
+        why: ['Mục đích "thu hút tương tác" là vì bản thân, dễ gây xúc phạm người khác', 'Thờ ơ, thiếu trách nhiệm', 'Đúng mực, có trách nhiệm', 'Gay gắt, dễ gây xung đột'] },
+      { t: B2, src: D1, ic: '🤗', q: 'Câu 2. Hành động nào dưới đây thể hiện sự quan tâm, cảm thông, chia sẻ?',
+        o: ['Sẵn sàng san sẻ đồ dùng học tập và hỗ trợ bạn ôn bài khi bạn bị ốm', 'Lảng tránh câu chuyện khi bạn bè đang muốn chia sẻ về nỗi buồn của mình', 'Chỉ hỏi thăm qua loa cho có lệ rồi tiếp tục làm công việc riêng của mình', 'Đưa ra lời khuyên mang tính phán xét khi người khác đang gặp trở ngại'], a: 0,
+        hint: 'Chọn hành động <b>chân thành</b>, <b>giúp được việc cụ thể</b> cho người đang khó khăn.',
+        e: '<p>San sẻ đồ dùng, giúp bạn ôn bài khi bạn ốm là hành động cụ thể, chân thành → quan tâm, cảm thông, chia sẻ.</p>' },
+      { t: B3, src: D1, ic: '📚', q: 'Câu 3. Nội dung nào dưới đây <b>không phải</b> biểu hiện của học tập tự giác, tích cực?',
+        o: ['Lập kế hoạch học tập khoa học và thực hiện đúng tiến độ đề ra', 'Rèn luyện thói quen tự kiểm tra, đánh giá kết quả bài làm của mình', 'Đợi đến sát ngày kiểm tra mới vội vàng học thuộc lòng kiến thức', 'Mạnh dạn đặt câu hỏi cho thầy cô khi gặp nội dung chưa hiểu rõ'], a: 2,
+        hint: 'Đề hỏi điều <b>KHÔNG phải</b>. Tìm cách học <b>đối phó</b>.',
+        e: '<p>"Nước đến chân mới nhảy" – học dồn sát ngày kiểm tra là học đối phó, thiếu tự giác.</p>' },
+      { t: B4, src: D1, ic: '🤝', q: 'Câu 4. Câu tục ngữ nào dưới đây có ý nghĩa khuyên răn con người về việc giữ chữ tín?',
+        o: ['Một lần bất tín, vạn lần bất tin', 'Tay làm hàm nhai, tay quai miệng trễ', 'Một miếng khi đói bằng một gói khi no', 'Treo đầu dê, bán thịt chó'], a: 0,
+        hint: '"Tín" = lòng tin. Câu nào nói về việc <b>mất lòng tin</b>?',
+        e: '<p>"Một lần bất tín, vạn lần bất tin": chỉ cần một lần thất hứa, người khác sẽ không còn tin mình nữa → khuyên giữ chữ tín.</p>',
+        why: ['Khuyên giữ chữ tín', 'Khuyên chăm chỉ lao động', 'Khuyên giúp đỡ người khác đúng lúc', 'Phê phán sự lừa dối (nói một đằng làm một nẻo) – gần nghĩa nhưng nói về gian dối khi buôn bán'] },
+      { t: B4, src: D1, ic: '⌛', q: 'Câu 5. Trong các hành vi dưới đây, hành vi nào <b>thiếu</b> giữ chữ tín?',
+        o: ['Nhận lời giúp bạn ôn bài nhưng lại quên mất không thực hiện', 'Trả lại sách mượn cho bạn đúng thời gian đã hẹn trước', 'Hoàn thành phần việc nhóm được phân công theo đúng cam kết', 'Có mặt đúng giờ đã thống nhất khi đi làm bài tập nhóm'], a: 0,
+        hint: 'Giữ chữ tín = làm đúng điều đã hứa. Hành vi nào <b>không làm</b> điều đã hứa?',
+        e: '<p>Đã nhận lời mà không thực hiện là <b>thất hứa</b> → thiếu giữ chữ tín. Ba hành vi còn lại đều giữ đúng lời hẹn, cam kết.</p>' },
+      { t: B4, src: D1, ic: '💞', q: 'Câu 6. Việc giữ chữ tín mang lại ý nghĩa nào sau đây đối với các mối quan hệ xã hội?',
+        o: ['Giúp con người dễ dàng đạt được mục đích', 'Giúp con người bảo vệ nhau bằng mọi cách', 'Giúp các mối quan hệ trở nên tốt đẹp hơn', 'Giúp chúng ta nhận được nhiều giá trị vật chất'], a: 2,
+        hint: 'Câu hỏi về <b>mối quan hệ xã hội</b>. Loại các phương án nói về lợi ích riêng, vật chất hoặc "bằng mọi cách".',
+        e: '<p>Giữ chữ tín giúp mọi người tin tưởng, tôn trọng nhau → <b>các mối quan hệ trở nên tốt đẹp hơn</b>.</p>' },
+      { t: B5, src: D1, ic: '🎭', q: 'Câu 7. Di sản văn hoá phi vật thể là sản phẩm tinh thần được truyền từ đời này qua đời khác và có giá trị',
+        o: ['lịch sử, văn hoá, khoa học', 'kinh tế, thương mại, du lịch', 'vật chất, tài sản, hàng hoá', 'sử dụng, tiêu dùng, trao đổi'], a: 0,
+        hint: 'Nhớ cụm "3 giá trị" của di sản văn hoá trong Luật Di sản văn hoá.',
+        e: '<p>Di sản văn hoá (vật thể và phi vật thể) có giá trị <b>lịch sử, văn hoá, khoa học</b>.</p>' },
+      { t: B5, src: D1, ic: '🪷', q: 'Câu 8. Di sản văn hoá nào dưới đây là di sản văn hoá phi vật thể?',
+        o: ['Tín ngưỡng thờ Mẫu', 'Thành Nhà Hồ', 'Thánh địa Mỹ Sơn', 'Vịnh Hạ Long'], a: 0,
+        hint: 'Phi vật thể = <b>không sờ thấy được</b> (lễ hội, tín ngưỡng, dân ca…). Vật thể = công trình, danh lam thắng cảnh.',
+        e: '<p><b>Tín ngưỡng thờ Mẫu Tam phủ</b> được UNESCO công nhận là di sản văn hoá phi vật thể (2016). Thành Nhà Hồ, Mỹ Sơn là di sản văn hoá vật thể; Vịnh Hạ Long là di sản thiên nhiên.</p>' },
+      { t: B5, src: D1, ic: '🌉', q: 'Câu 9. Địa điểm nào dưới đây <b>không</b> được công nhận là di sản văn hoá?',
+        o: ['Khu đền tháp Mỹ Sơn, thành phố Đà Nẵng', 'Quần thể di tích Cố đô Huế, thành phố Huế', 'Khu di tích Hoàng Thành Thăng Long, Hà Nội', 'Cầu Cần Thơ, thành phố Cần Thơ'], a: 3,
+        hint: 'Di sản văn hoá phải có giá trị lịch sử lâu đời. Công trình nào mới được xây dựng gần đây?',
+        e: '<p>Cầu Cần Thơ khánh thành năm 2010, là công trình giao thông hiện đại, không phải di sản văn hoá. Mỹ Sơn, Cố đô Huế, Hoàng thành Thăng Long đều là di sản văn hoá thế giới.</p>' },
+      { t: B6, src: D1, ic: '😵‍💫', q: 'Câu 10. Biểu hiện nào dưới đây cho thấy một người đang gặp tâm lí căng thẳng?',
+        o: ['Khó ngủ kéo dài, giảm khả năng tập trung và dễ cáu gắt', 'Mỏi cơ chân tay tạm thời sau một buổi tập luyện thể dục cường độ cao', 'Cảm thấy buồn ngủ nhẹ vào đầu giờ chiều do buổi trưa chưa nghỉ ngơi', 'Khát nước và đổ mồ hôi nhiều khi đang di chuyển ngoài trời nắng gắt'], a: 0,
+        hint: 'Các phương án B, C, D đều có <b>nguyên nhân sinh lí rõ ràng, tạm thời</b>. Biểu hiện căng thẳng thường <b>kéo dài</b>, ảnh hưởng cả cơ thể, cảm xúc, hành vi.',
+        e: '<p>Căng thẳng biểu hiện ở: cơ thể (khó ngủ, mệt mỏi, đau đầu), cảm xúc (lo âu, dễ cáu), suy nghĩ (khó tập trung) và kéo dài → A.</p>' },
+      { t: B4, src: D2, ic: '💍', type: 'tf', passage: BAC, q: 'Đọc đoạn thông tin và chọn Đúng/Sai cho mỗi ý.',
+        hint: G('Đọc kĩ từng chi tiết: dân tộc của em bé, Bác có nhớ lời hứa không, lời Bác nói.', 'So từng ý với câu chuyện; chi tiết nào bị đổi là Sai.'),
         s: [
-          { t: 'Việc K đóng góp đồ dùng, trang phục truyền thống là hành động tự nguyện, xuất phát từ tình yêu và lòng tự hào về nguồn cội của bản thân.', a: true, e: 'K tự hào và chủ động đóng góp → hành động tự nguyện, thể hiện tình yêu với truyền thống dân tộc mình.' },
-          { t: 'Bạn T có quyền tự do đưa ra ý kiến cá nhân nên việc phủ nhận ý nghĩa của không gian văn hoá dân tộc trong nhà trường là hoàn toàn phù hợp.', a: false, e: 'T có quyền nêu ý kiến, nhưng phủ nhận giá trị văn hoá của một dân tộc là nhận thức chưa đúng.' },
-          { t: 'Việc giữ gìn và phát huy truyền thống quê hương chỉ là trách nhiệm riêng của các học sinh thuộc nhóm dân tộc thiểu số như bạn K.', a: false, e: 'Giữ gìn truyền thống là trách nhiệm của mọi công dân, không riêng dân tộc nào.' },
-          { t: 'Việc K nhẹ nhàng giải thích và chia sẻ những nét đẹp văn hoá dân tộc Thái cho T sẽ giúp bạn nâng cao hiểu biết và xua tan những định kiến chưa đúng.', a: true, e: 'Chia sẻ nhẹ nhàng giúp bạn hiểu và tôn trọng sự đa dạng văn hoá.' }
-        ],
-        e: '<p>Việt Nam có 54 dân tộc; tôn trọng, giữ gìn bản sắc văn hoá của mỗi dân tộc là trách nhiệm chung.</p>' },
-      { t: B1, src: TL, ic: '🏯', q: 'Là học sinh, việc làm nào <b>phù hợp nhất</b> để gìn giữ, phát huy truyền thống quê hương?',
-        o: ['Tìm hiểu về lịch sử, lễ hội, nghề truyền thống của quê hương và giới thiệu cho bạn bè', 'Chỉ học thật giỏi, việc giữ gìn truyền thống là của người lớn', 'Chê bai những phong tục cũ là lạc hậu', 'Chỉ đi lễ hội để chụp ảnh check-in'], a: 0,
-        e: '<p>Học sinh góp phần giữ gìn truyền thống bằng những việc vừa sức: tìm hiểu, trân trọng, tham gia các hoạt động văn hoá, giới thiệu với bạn bè; đồng thời phê phán hành vi làm tổn hại truyền thống.</p>' },
-      { t: B2, src: TL, ic: '💞', q: 'Ý nghĩa của quan tâm, cảm thông và chia sẻ là gì?',
-        o: ['Chỉ giúp người được giúp đỡ có thêm tiền bạc', 'Giúp mọi người gắn kết, người gặp khó khăn có thêm động lực vượt qua; người biết chia sẻ được yêu quý, tôn trọng', 'Giúp bản thân được nổi tiếng', 'Không có ý nghĩa gì nếu người kia không trả ơn'], a: 1,
-        e: '<p>Quan tâm, chia sẻ mang lại ý nghĩa cho <b>cả hai phía</b>: người nhận được động viên, vượt khó; người cho được mọi người yêu quý, cuộc sống thêm gắn bó.</p>' },
-      { t: B3, src: TL, ic: '✅', q: 'Việc nào sau đây <b>không</b> nên có trong kế hoạch học tập tự giác của em?',
-        o: ['Làm bài tập về nhà trước khi xem ti vi', 'Ôn lại bài cũ trước giờ học mới', 'Chép đáp án của bạn để nộp cho kịp', 'Hỏi thầy cô khi chưa hiểu bài'], a: 2,
-        e: '<p>Chép bài của bạn là học đối phó, thiếu trung thực. Các việc còn lại thể hiện sự chủ động, tự giác.</p>' }
+          { t: 'Năm 1941, trước lúc lên đường đi công tác xa tại Pác Bó (Cao Bằng), em bé dân tộc Tày đã nhờ Bác Hồ khi nào trở về thì mua tặng một chiếc vòng bạc.', a: false, e: 'Câu chuyện ghi em bé dân tộc <b>Nùng</b>, không phải Tày.' },
+          { t: 'Suốt gần hai năm đi công tác và lo nhiều việc nước, Bác Hồ đã quên mất lời hẹn nên không mua chiếc vòng bạc tặng em bé khi trở lại Pác Bó.', a: false, e: 'Bác vẫn nhớ và trao tận tay chiếc vòng bạc.' },
+          { t: 'Theo lời chia sẻ của Bác Hồ, giữ lời hứa với trẻ nhỏ giúp các cháu tin tưởng vào những lời nói của người lớn.', a: true, e: 'Bác nói: "có như vậy các cháu mới tin lời người lớn".' },
+          { t: 'Học sinh noi gương Bác Hồ giữ chữ tín bằng cách thực hiện đúng lời hứa với thầy cô, bạn bè và người thân trong học tập lẫn sinh hoạt hằng ngày.', a: true, e: 'Đây là bài học rút ra cho học sinh.' }
+        ], e: '<p>Đáp án: a) Sai · b) Sai · c) Đúng · d) Đúng.</p>' }
+    ],
+    essays: [
+      { t: 'Câu hỏi ôn tập', src: 'Câu 1', ic: '🤝', q: 'Chữ tín là gì? Trình bày biểu hiện, ý nghĩa của giữ chữ tín.',
+        hint: G('Câu có 3 ý: <b>khái niệm</b> – <b>biểu hiện</b> – <b>ý nghĩa</b>.', 'Biểu hiện: nghĩ đến lời hứa, hẹn, cam kết hằng ngày của em.'),
+        a: `<p><b>1. Khái niệm:</b> Chữ tín là sự tin tưởng giữa con người với nhau. Giữ chữ tín là coi trọng lòng tin của mọi người đối với mình, biết trọng lời hứa và tin tưởng nhau.</p>
+          <p><b>2. Biểu hiện:</b></p><ul><li>Giữ đúng lời hứa, đúng hẹn.</li><li>Làm việc có trách nhiệm, hoàn thành nhiệm vụ được giao đúng cam kết.</li><li>Trung thực trong lời nói và việc làm; nói đi đôi với làm.</li><li>Khi không thực hiện được lời hứa thì thông báo, xin lỗi kịp thời.</li></ul>
+          <p><b>3. Ý nghĩa:</b></p><ul><li>Giúp ta nhận được sự tin cậy, tôn trọng của người khác.</li><li>Giúp mọi người đoàn kết, hợp tác tốt; các mối quan hệ trở nên tốt đẹp hơn.</li><li>Là đức tính cần thiết để thành công trong học tập, công việc.</li></ul>
+          <div class="memo">📜 "Một lần bất tín, vạn lần bất tin." · "Nói lời phải giữ lấy lời."</div>` },
+      { t: 'Câu hỏi ôn tập', src: 'Câu 2', ic: '🏯', q: 'Thế nào là di sản văn hoá? Trình bày quy định cơ bản của pháp luật về quyền và nghĩa vụ của tổ chức, cá nhân đối với việc bảo vệ di sản văn hoá. Trình bày trách nhiệm của học sinh trong việc bảo tồn di sản văn hoá.',
+        hint: G('Ý 1: định nghĩa + 2 loại (vật thể, phi vật thể), mỗi loại 1 ví dụ.', 'Ý 2: pháp luật quy định ta <b>được làm gì</b> (quyền), <b>phải làm gì</b> (nghĩa vụ), <b>bị cấm</b> gì.', 'Ý 3: việc học sinh làm được.'),
+        a: `<p><b>1. Khái niệm:</b> Di sản văn hoá là sản phẩm tinh thần, vật chất có giá trị lịch sử, văn hoá, khoa học, được lưu truyền từ thế hệ này qua thế hệ khác.</p>
+          <ul><li><b>Phi vật thể:</b> tín ngưỡng thờ Mẫu, nhã nhạc cung đình Huế, quan họ, ca trù…</li><li><b>Vật thể:</b> di tích, danh lam thắng cảnh, cổ vật: Hoàng thành Thăng Long, Cố đô Huế, Văn Miếu…</li></ul>
+          <p><b>2. Quy định của pháp luật (Luật Di sản văn hoá):</b></p>
+          <ul><li><b>Quyền:</b> tổ chức, cá nhân được sở hữu hợp pháp di sản văn hoá; được tham quan, nghiên cứu di sản.</li><li><b>Nghĩa vụ:</b> tôn trọng, bảo vệ và phát huy giá trị di sản; khi phát hiện di vật, cổ vật phải báo ngay cho cơ quan nhà nước; ngăn chặn, báo cáo hành vi xâm hại di sản.</li><li><b>Nghiêm cấm:</b> chiếm đoạt, làm sai lệch, phá hoại di sản; mua bán, trao đổi trái phép di vật, cổ vật; lợi dụng di sản để làm việc trái pháp luật.</li></ul>
+          <p><b>3. Trách nhiệm của học sinh:</b> tìm hiểu, giới thiệu di sản; giữ gìn vệ sinh, không viết vẽ bậy khi tham quan di tích; tham gia các hoạt động bảo tồn, giữ gìn văn hoá truyền thống; phê phán, báo cho người có trách nhiệm khi thấy hành vi xâm hại di sản.</p>` },
+      { t: 'Câu hỏi ôn tập', src: 'Câu 3', ic: '😵', q: 'Em hãy trình bày biểu hiện của cơ thể khi bị căng thẳng.',
+        hint: 'Chia theo 4 nhóm: <b>cơ thể – cảm xúc – suy nghĩ – hành vi</b>, mỗi nhóm 2 biểu hiện.',
+        a: window.FIG.table({ head: ['Nhóm', 'Biểu hiện'], rows: [['Cơ thể', 'Đau đầu, mệt mỏi, tim đập nhanh, khó thở, đổ mồ hôi, đau bụng, khó ngủ, chán ăn hoặc ăn quá nhiều'], ['Cảm xúc', 'Lo lắng, bồn chồn, dễ cáu gắt, buồn bã, sợ hãi'], ['Suy nghĩ', 'Khó tập trung, hay quên, suy nghĩ tiêu cực'], ['Hành vi', 'Thu mình, ngại giao tiếp, nóng nảy, có thể khóc, bỏ dở công việc']] }) + '<div class="memo">💡 Cách ứng phó: hít thở sâu, nghỉ ngơi, vận động, nói chuyện với người tin cậy, sắp xếp công việc hợp lí.</div>' },
+      { t: 'Tình huống', src: 'Luyện tập', ic: '🎭', q: 'Tình huống: Nam hứa sẽ cho Hùng mượn sách tham khảo vào sáng thứ Hai. Đến hẹn, Nam ham chơi nên quên mang sách, lại nói dối là sách bị mất. Em có nhận xét gì về việc làm của Nam? Nếu là Nam, em sẽ làm gì?',
+        hint: G('Nhận xét: Nam đã làm sai ở <b>những điểm nào</b>? (thất hứa + nói dối)', 'Hậu quả của việc làm đó.', 'Nếu là Nam: nhận lỗi, khắc phục thế nào.'),
+        a: `<ol class="steps"><li><b>Nhận xét:</b> Nam đã thất hứa (không giữ chữ tín) và còn nói dối (thiếu trung thực). Việc làm này khiến Hùng mất lòng tin vào Nam, ảnh hưởng tình bạn.</li>
+          <li><b>Nếu là Nam:</b> em sẽ thành thật xin lỗi Hùng vì đã quên, hẹn mang sách vào ngày hôm sau (hoặc chiều hôm đó mang đến tận nhà) và thực hiện đúng; rút kinh nghiệm ghi lời hứa vào sổ để không quên.</li></ol>
+          <div class="memo">✍️ Khung giải quyết tình huống: <b>Nhận xét đúng/sai → Vì sao → Em sẽ làm gì cụ thể</b>.</div>` }
     ]
   };
 })();

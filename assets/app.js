@@ -1,10 +1,10 @@
-/* Ứng dụng ôn tập giữa kỳ I – Lớp 7 – THCS Trần Duy Hưng */
+/* Ứng dụng ôn tập cuối kỳ I – Lớp 7 – THCS Trần Duy Hưng */
 (function () {
   const QZ = window.QZ;
   const ORDER = ['toan', 'van', 'anh', 'khtn', 'lsdl', 'gdcd', 'cn', 'tin'].filter(id => QZ.subjects[id]);
   const LETTERS = ['A', 'B', 'C', 'D'];
-  const KEY = 'ontap-gk1-lop7-v1';
-  const MINUTES = { toan: 90, van: 90, anh: 60 };           // các môn còn lại: 45 phút
+  const KEY = 'ontap-ck1-lop7-v1';
+  const MINUTES = { toan: 90, van: 90, anh: 60, khtn: 60, lsdl: 60 };  // các môn còn lại: 45 phút
   const minutesOf = (sid) => MINUTES[sid] || 45;
   const MASCOT = { toan: '🔢', van: '📖', anh: '🔤', khtn: '🧪', lsdl: '🗺️', gdcd: '💛', cn: '🌱', tin: '💻' };
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,7 +130,15 @@
   function pauseExam(sid) { const e = examOf(sid); if (!e) return; if (e.status === 'running') { e.left = remaining(sid); e.status = 'paused'; } else if (e.status === 'paused') { e.end = Date.now() + e.left; e.status = 'running'; } save(); renderPill(); }
   function submitExam(sid, timeout) {
     const e = examOf(sid); if (!e) return;
-    e.status = 'submitted'; e.used = e.total - remaining(sid); e.timeout = !!timeout; save();
+    e.status = 'submitted'; e.used = e.total - remaining(sid); e.timeout = !!timeout;
+    const a = ans(sid), r = { ok: [], bad: [], skip: [], pick: {} };
+    QZ.subjects[sid].questions.forEach((q, i) => {
+      const x = a[i];
+      if (x && x.done) { (x.ok ? r.ok : r.bad).push(i); r.pick[i] = q.type === 'tf' ? { n: x.n } : { c: x.c }; }
+      else r.skip.push(i);
+    });
+    e.result = r; e.at = Date.now(); save();
+    V(sid).tab = 'report';
     showResult(sid); if ((location.hash || '').slice(1) === sid) renderSubject(sid);
   }
   function showResult(sid) {
@@ -142,12 +150,17 @@
       <div class="big-emoji">${e.timeout ? '⏰' : emoji}</div>
       <h2>${e.timeout ? 'Hết giờ làm bài!' : 'Đã nộp bài!'}</h2>
       <p>${S.name} · thời gian làm: <b>${mmss(e.used || 0)}</b> / ${minutesOf(sid)}:00</p>
-      <div class="res-grid"><div><b>${st.ok}/${st.total}</b><small>câu trắc nghiệm đúng</small></div><div><b>${score.toFixed(1)}</b><small>điểm quy đổi (thang 10)</small></div></div>
-      <p class="muted">Bây giờ lời giải đã mở. Hãy xem lại câu sai và tự chấm phần tự luận bằng lời giải mẫu.</p>
-      <div class="modal-actions"><button class="btn" data-go="essay">Chấm tự luận</button><button class="btn primary" data-go="quiz">Xem lời giải trắc nghiệm</button></div></div>`;
+      <div class="res-grid three"><div><b>${e.result.ok.length}</b><small>✅ câu đúng</small></div><div><b class="r">${e.result.bad.length}</b><small>❌ câu sai</small></div><div><b class="g">${e.result.skip.length}</b><small>⏺ chưa làm</small></div></div>
+      <p>Điểm quy đổi: <b class="score">${score.toFixed(1)}</b> / 10</p>
+      <p class="muted">Lời giải đã mở. Xem bảng báo cáo để biết phần nào cần luyện kỹ hơn.</p>
+      <div class="modal-actions">${e.result.bad.length + e.result.skip.length ? '<button class="btn" data-go="retry">🔁 Làm lại câu sai</button>' : ''}<button class="btn primary" data-go="report">📊 Xem báo cáo</button></div></div>`;
     document.body.appendChild(ov);
     if (!e.timeout && score >= 6.5) confetti(ov.querySelector('.big-emoji'));
-    ov.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { ov.remove(); V(sid).tab = b.dataset.go; if ((location.hash || '').slice(1) !== sid) location.hash = sid; else renderSubject(sid); });
+    ov.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+      ov.remove();
+      if (b.dataset.go === 'retry') { retryWrong(sid); return; }
+      V(sid).tab = b.dataset.go; if ((location.hash || '').slice(1) !== sid) location.hash = sid; else renderSubject(sid);
+    });
     ov.onclick = (ev) => { if (ev.target === ov) ov.remove(); };
   }
   function renderPill() {
@@ -190,7 +203,7 @@
     return `<header class="topbar"><div class="wrap">
       <a class="brand" href="#home">
         <svg class="brand-mark" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="var(--toan)"/><path d="M11 13 h18 M20 13 v16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="29" cy="28" r="3" fill="#ffd166"/></svg>
-        <span class="brand-text"><b>Ôn tập giữa kỳ I · Lớp 7</b><small>Trường THCS Trần Duy Hưng · 2026–2027</small></span>
+        <span class="brand-text"><b>Ôn tập cuối kỳ I · Lớp 7</b><small>Trường THCS Trần Duy Hưng · 2026–2027</small></span>
       </a>
       <nav class="topnav">${ORDER.map(id => `<a href="#${id}" ${cur === id ? 'aria-current="page"' : ''}>${QZ.subjects[id].short}</a>`).join('')}</nav>
       <button class="theme-btn" id="themeBtn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4 a8 8 0 0 1 0 16 Z" fill="currentColor"/></svg></button>
@@ -212,7 +225,7 @@
         <h2>${S.name}</h2>
         <p>${S.tagline}</p>
         <div class="meta"><span class="chip timer-chip">⏱ ${minutesOf(id)} phút</span><span class="chip">✍️ ${st.eTotal} bài tự luận</span>${ex}</div>
-        <div class="bar"><span class="track"><i class="g" style="width:${g}%"></i><i class="r" style="width:${r}%"></i></span><span>${st.done}/${st.total} câu · đúng ${st.ok}</span></div>
+        <div class="bar"><span class="track"><i class="g" style="width:${g}%"></i><i class="r" style="width:${r}%"></i></span><span>${st.done}/${st.total} câu · ✅ ${st.ok} · ❌ ${st.done - st.ok}</span></div>
       </a>`;
     }).join('');
     const floats = ['📚', '✏️', '⭐', '🧪', '🌍', '📐', '🎨', '💡', '🔬', '🏆'].map((e, i) => `<span class="fl" style="--i:${i};top:${8 + (i * 37) % 80}%">${e}</span>`).join('');
@@ -220,7 +233,7 @@
       <section class="hero">
         <div class="floats" aria-hidden="true">${floats}</div>
         <div class="hero-text">
-          <div class="eyebrow">Nội dung ôn tập giữa học kì I · Năm học 2026 – 2027</div>
+          <div class="eyebrow">Nội dung ôn tập cuối học kì I · Năm học 2026 – 2027</div>
           <h1>Ôn tập theo đề cương, <span>làm câu nào hiểu câu đó</span></h1>
           <p>${T} câu trắc nghiệm và ${ET} bài tự luận có lời giải cho ${ORDER.length} môn. Luyện từng câu để xem giải thích ngay, hoặc bấm <b>⏱ Thi thử</b> để làm bài có tính giờ như khi kiểm tra.</p>
         </div>
@@ -236,10 +249,10 @@
       <section class="howto">
         <div><b>1</b><p><strong>📝 Luyện trắc nghiệm</strong>Chọn đáp án để thấy ngay đúng/sai và lời giải có hình động.</p></div>
         <div><b>2</b><p><strong>✍️ Tự luận</strong>Tự làm ra giấy, rồi bấm "Xem lời giải" để so sánh từng bước và tự chấm.</p></div>
-        <div><b>3</b><p><strong>⏱ Thi thử</strong>Toán, Văn 90 phút · Anh 60 phút · các môn khác 45 phút. Lời giải mở sau khi nộp bài.</p></div>
+        <div><b>3</b><p><strong>⏱ Thi thử</strong>Anh, KHTN, Sử – Địa 60 phút · GDCD, Công nghệ, Tin học 45 phút. Lời giải mở sau khi nộp bài.</p></div>
       </section>
     </main>
-    <footer class="foot"><div class="wrap">Tài liệu ôn tập soạn theo đề cương giữa học kì I của Trường THCS Trần Duy Hưng (phường Yên Hòa, Hà Nội). Tiến độ chỉ lưu trên trình duyệt của máy đang dùng.</div></footer>`;
+    <footer class="foot"><div class="wrap">Tài liệu ôn tập soạn theo đề cương cuối học kì I của Trường THCS Trần Duy Hưng (phường Yên Hòa, Hà Nội). Tiến độ chỉ lưu trên trình duyệt của máy đang dùng.</div></footer>`;
     bindTheme();
   }
 
@@ -257,6 +270,80 @@
     return `<div class="exam-box" id="examBox"><span class="clock" aria-hidden="true">⏱</span><div><b>Thi thử ${m} phút</b><small>Trắc nghiệm + tự luận${e && e.status === 'submitted' ? ' · lần trước: ' + mmss(e.used || 0) : ''}</small></div><button class="btn primary" id="examStart">Bắt đầu</button></div>`;
   }
 
+  /* ---------- Báo cáo sau khi nộp bài ---------- */
+  function retryWrong(sid) {
+    const e = examOf(sid); if (!e || !e.result) return;
+    const v = V(sid), a = ans(sid);
+    v.wrongSet = e.result.bad.concat(e.result.skip).sort((x, y) => x - y);
+    v.wrongSet.forEach(i => { delete a[i]; }); save();
+    v.onlyWrong = true; v.topic = 'Tất cả'; v.tab = 'quiz'; v.idx = v.wrongSet[0] || 0; streak = 0;
+    if ((location.hash || '').slice(1) !== sid) location.hash = sid; else renderSubject(sid);
+    window.scrollTo(0, 0);
+  }
+  const plain = (h) => String(h || '').replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, '$1/$2').replace(/<li>/g, ' • ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const short = (t, n) => { t = plain(t); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
+  function reportView(sid) {
+    const S = QZ.subjects[sid], e = examOf(sid);
+    if (!e || !e.result) return '<div class="qcard"><p class="qtext">Chưa có bài thi thử nào được nộp. Bấm <b>⏱ Bắt đầu</b> để làm bài có tính giờ, nộp bài xong báo cáo sẽ hiện ở đây.</p></div>';
+    const r = e.result, n = S.questions.length, score = n ? Math.round(r.ok.length / n * 100) / 10 : 0;
+    const status = (i) => r.ok.includes(i) ? 'ok' : r.bad.includes(i) ? 'bad' : 'skip';
+    const when = new Date(e.at || Date.now());
+    /* nhóm theo chủ đề */
+    const groups = {};
+    S.questions.forEach((q, i) => { const g = groups[q.t] = groups[q.t] || { all: [], ok: [], miss: [] }; g.all.push(i); (status(i) === 'ok' ? g.ok : g.miss).push(i); });
+    const rows = Object.entries(groups).map(([t, g]) => ({ t, g, rate: g.ok.length / g.all.length })).sort((x, y) => x.rate - y.rate);
+    const level = (rate) => rate < 0.5 ? ['need', '🔴 Cần ôn kỹ'] : rate < 0.8 ? ['mid', '🟠 Ôn thêm'] : ['good', '🟢 Đã nắm chắc'];
+    const ans = (q, i) => {
+      const p = r.pick[i];
+      if (!p) return '<span class="tag skip">Chưa làm</span>';
+      if (q.type === 'tf') return `<span class="tag bad">Đúng ${p.n}/4 ý</span>`;
+      return `<span class="tag bad">Em chọn ${LETTERS[p.c]}</span> → <span class="tag ok">Đáp án ${LETTERS[q.a]}: ${short(q.o[q.a], 60)}</span>`;
+    };
+    const miss = r.bad.concat(r.skip).sort((x, y) => x - y);
+    return `<div class="report">
+      <section class="rep-card rep-sum">
+        <div class="rep-score" style="--p:${n ? r.ok.length / n * 100 : 0}"><b>${score.toFixed(1)}</b><small>điểm / 10</small></div>
+        <div class="rep-nums"><div class="ok"><b>${r.ok.length}</b><small>✅ Đúng</small></div><div class="bad"><b>${r.bad.length}</b><small>❌ Sai</small></div><div class="skip"><b>${r.skip.length}</b><small>⏺ Chưa làm</small></div></div>
+        <div class="rep-meta">Nộp bài lúc ${when.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ${when.toLocaleDateString('vi-VN')}<br>Thời gian làm: <b>${mmss(e.used || 0)}</b> / ${minutesOf(sid)}:00${e.timeout ? ' · ⏰ hết giờ' : ''}</div>
+        <div class="rep-actions">${miss.length ? `<button class="btn primary" id="repRetry">🔁 Làm lại ${miss.length} câu sai / chưa làm</button>` : '<span class="perfect">🏆 Em làm đúng tất cả! Xuất sắc!</span>'}<button class="btn" id="repRedo">↺ Làm lại cả bài (không tính giờ)</button><button class="btn" id="repAgain">⏱ Thi thử lại từ đầu</button></div>
+      </section>
+
+      <section class="rep-card">
+        <h3>🗺️ Bản đồ bài làm <small>bấm vào ô để xem lời giải câu đó</small></h3>
+        <div class="rep-grid">${S.questions.map((q, i) => `<button class="rg ${status(i)}" data-i="${i}" title="${esc(q.t)}">${i + 1}</button>`).join('')}</div>
+        <div class="legend"><span><i class="lo"></i>Đúng</span><span><i class="lb"></i>Sai</span><span><i></i>Chưa làm</span></div>
+      </section>
+
+      <section class="rep-card">
+        <h3>📋 Bảng theo dõi theo chủ đề <small>xếp từ chủ đề yếu nhất</small></h3>
+        <div class="tbl-wrap"><table class="rep-table"><thead><tr><th>Chủ đề</th><th>Kết quả</th><th>Mức độ</th><th>Câu cần xem lại</th></tr></thead><tbody>
+        ${rows.map(({ t, g, rate }) => { const [c, lab] = level(rate); return `<tr class="${c}"><td><b>${t}</b></td>
+          <td><div class="mini-bar"><i style="width:${rate * 100}%"></i></div><small>${g.ok.length}/${g.all.length} câu đúng (${Math.round(rate * 100)}%)</small></td>
+          <td><span class="lvl ${c}">${lab}</span></td>
+          <td>${g.miss.length ? g.miss.map(i => `<button class="qlink ${status(i)}" data-i="${i}">${i + 1}</button>`).join('') : '—'}</td></tr>`; }).join('')}
+        </tbody></table></div>
+      </section>
+
+      ${miss.length ? `<section class="rep-card">
+        <h3>🎯 Nội dung cần lưu ý luyện tập kỹ hơn</h3>
+        ${rows.filter(x => x.g.miss.length).map(({ t, g, rate }) => { const [c, lab] = level(rate); return `<div class="focus ${c}">
+          <div class="focus-head"><b>${t}</b><span class="lvl ${c}">${lab}</span><span class="muted-s">sai / chưa làm ${g.miss.length} câu</span></div>
+          <ol class="focus-list">${g.miss.map(i => { const q = S.questions[i]; return `<li>
+            <div class="fl-top"><button class="qlink ${status(i)}" data-i="${i}">Câu ${i + 1}</button> <span class="fl-q">${short(q.q, 110)}</span></div>
+            <div class="fl-ans">${ans(q, i)}</div>
+            <div class="fl-tip">💡 <b>Cần nhớ:</b> ${short(q.tip || q.hint || q.e, 220)}</div></li>`; }).join('')}</ol></div>`; }).join('')}
+        <div class="memo">📌 Cách luyện: (1) bấm <b>Làm lại câu sai</b> và làm lại không xem gợi ý; (2) với chủ đề 🔴, đọc lại phần <b>Phạm vi ôn tập</b> rồi làm cả chủ đề đó trong tab Trắc nghiệm; (3) vài ngày sau thi thử lại để kiểm tra tiến bộ.</div>
+      </section>` : ''}
+    </div>`;
+  }
+  function bindReport(sid) {
+    const go = (i) => { const v = V(sid); v.onlyWrong = false; v.topic = 'Tất cả'; v.idx = i; v.tab = 'quiz'; renderSubject(sid); const h = document.getElementById('qhost'); if (h) h.scrollIntoView({ block: 'start' }); };
+    app.querySelectorAll('.rg, .qlink').forEach(b => b.onclick = () => go(+b.dataset.i));
+    const rr = document.getElementById('repRetry'); if (rr) rr.onclick = () => retryWrong(sid);
+    const rd = document.getElementById('repRedo'); if (rd) rd.onclick = () => { const v = V(sid); store[sid] = {}; save(); v.onlyWrong = false; v.topic = 'Tất cả'; v.idx = 0; v.tab = 'quiz'; streak = 0; renderSubject(sid); window.scrollTo(0, 0); };
+    const ra = document.getElementById('repAgain'); if (ra) ra.onclick = () => { V(sid).tab = 'quiz'; renderSubject(sid); const b = document.getElementById('examStart'); if (b) { b.click(); window.scrollTo(0, 0); } };
+  }
+
   function renderSubject(sid) {
     const S = QZ.subjects[sid], v = V(sid), st = stat(sid), active = examActive(sid);
     let body = '';
@@ -266,6 +353,8 @@
       body = essayView(sid);
     } else if (v.tab === 'text' && S.texts) {
       body = textView(sid);
+    } else if (v.tab === 'report') {
+      body = reportView(sid);
     } else {
       body = `<div class="layout">${sidebar(sid)}<div id="qhost"></div></div>`;
     }
@@ -282,6 +371,7 @@
           <button class="tab" role="tab" aria-selected="${v.tab === 'essay'}" data-tab="essay">✍️ Tự luận <span class="count">${st.eTotal}</span></button>
           ${S.texts ? `<button class="tab" role="tab" aria-selected="${v.tab === 'text'}" data-tab="text">📖 Văn bản</button>` : ''}
           <button class="tab" role="tab" aria-selected="${v.tab === 'scope'}" data-tab="scope">📌 Phạm vi ôn tập</button>
+          ${examOf(sid) && examOf(sid).result ? `<button class="tab tab-rep" role="tab" aria-selected="${v.tab === 'report'}" data-tab="report">📊 Kết quả thi thử</button>` : ''}
         </div>
         ${body}
       </main>`;
@@ -296,12 +386,13 @@
     if (v.tab === 'quiz') { bindSidebar(sid); renderQuestion(sid); }
     if (v.tab === 'essay') bindEssays(sid);
     if (v.tab === 'text') bindTexts(sid);
+    if (v.tab === 'report') bindReport(sid);
     renderPill();
   }
 
   function statsHtml(sid) {
     const st = stat(sid), active = examActive(sid);
-    return `<div><b>${st.done}/${st.total}</b><small>trắc nghiệm</small></div><div><b style="color:var(--ok)">${active ? '?' : st.ok}</b><small>câu đúng</small></div><div><b>${st.eDone}/${st.eTotal}</b><small>tự luận</small></div>`;
+    return `<div><b>${st.done}/${st.total}</b><small>đã làm</small></div><div><b style="color:var(--ok)">${active ? '?' : st.ok}</b><small>✅ đúng</small></div><div><b style="color:var(--bad)">${active ? '?' : st.done - st.ok}</b><small>❌ sai</small></div><div><b>${st.eDone}/${st.eTotal}</b><small>tự luận</small></div>`;
   }
 
   /* ---------- Tự luận ---------- */
@@ -491,7 +582,7 @@
       <div class="legend">${active ? '<span><i class="ld"></i>Đã chọn</span><span><i></i>Chưa làm</span>' : '<span><i class="lo"></i>Đúng</span><span><i class="lb"></i>Sai</span><span><i></i>Chưa làm</span>'}</div>
       ${active ? '' : `<div class="side-actions">
         <button class="ghost" id="onlyWrong">${v.onlyWrong ? 'Hiện tất cả câu' : '🔁 Làm lại câu sai'}</button>
-        <button class="ghost" id="resetBtn">🗑 Xoá kết quả môn này</button>
+        <button class="ghost" id="resetBtn">↺ Làm lại cả bài</button>
       </div>`}
     </aside>`;
   }
@@ -521,8 +612,8 @@
     const rb = document.getElementById('resetBtn');
     let armed = false;
     if (rb) rb.onclick = () => {
-      if (!armed) { armed = true; rb.classList.add('warn'); rb.textContent = 'Bấm lần nữa để xoá hết'; setTimeout(() => { armed = false; rb.classList.remove('warn'); rb.textContent = '🗑 Xoá kết quả môn này'; }, 3500); return; }
-      store[sid] = {}; save(); v.idx = 0; v.onlyWrong = false; renderSubject(sid);
+      if (!armed) { armed = true; rb.classList.add('warn'); rb.textContent = 'Bấm lần nữa để làm lại từ đầu'; setTimeout(() => { armed = false; rb.classList.remove('warn'); rb.textContent = '↺ Làm lại cả bài'; }, 3500); return; }
+      store[sid] = {}; save(); v.idx = 0; v.onlyWrong = false; v.topic = 'Tất cả'; streak = 0; renderSubject(sid); window.scrollTo(0, 0);
     };
   }
 
@@ -537,8 +628,9 @@
     if (!list.length) { host.innerHTML = `<div class="qcard"><p class="qtext">${v.onlyWrong ? '🎉 Không còn câu sai nào trong chủ đề này. Giỏi lắm!' : 'Chủ đề này chưa có câu hỏi.'}</p></div>`; return; }
     if (!list.includes(v.idx)) v.idx = list[0];
     const i = v.idx, q = S.questions[i], a = ans(sid), rec = a[i];
+    const retryBar = v.onlyWrong ? (() => { const left = list.filter(j => !(a[j] && a[j].done)).length, good = list.filter(j => a[j] && a[j].ok).length; return `<div class="retry-bar">🔁 Đang làm lại câu sai: còn <b>${left}</b>/${list.length} câu · đã đúng <b>${good}</b> ${examOf(sid) && examOf(sid).result ? '<button class="linkbtn" id="backRep">← Về báo cáo</button>' : ''}</div>`; })() : '';
     const pos = list.indexOf(i), reveal = rec && rec.done && !active;
-    let h = `<article class="qcard" aria-live="polite">
+    let h = retryBar + `<article class="qcard" aria-live="polite">
       <div class="qtop"><span class="qnum">Câu ${i + 1}</span><span class="chip">${q.t}</span>${q.src ? `<span class="chip src">${q.src}</span>` : ''}${!active && streak >= 2 ? `<span class="chip streak">🔥 ${streak} câu đúng liên tiếp</span>` : ''}${q.ic ? `<span class="qtopic-icon" aria-hidden="true">${q.ic}</span>` : ''}</div>`;
     if (q.passage) h += `<div class="passage">${fmt(q.passage)}</div>`;
     h += `<div class="qtext">${fmt(q.q)}</div>`;
@@ -595,6 +687,7 @@
       refreshPalette(sid); renderQuestion(sid);
       if (all && !active && r.ok) confetti(host.querySelector('.tf'));
     });
+    const br = document.getElementById('backRep'); if (br) br.onclick = () => { v.onlyWrong = false; v.tab = 'report'; renderSubject(sid); };
     const hb = document.getElementById('hintBtn');
     if (hb) hb.onclick = () => { const bx = document.getElementById('hintBox'); bx.hidden = !bx.hidden; hb.textContent = bx.hidden ? '🧭 Gợi ý cách làm' : '🙈 Ẩn gợi ý'; };
     const lb = document.getElementById('listenBtn');
