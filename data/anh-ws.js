@@ -1,0 +1,171 @@
+/* TIẾNG ANH 7 – First Semester Revision: Worksheet 1 & Worksheet 2 (Units 1 – 6) + phạm vi ôn tập cuối kì */
+(function () {
+  const S = window.QZ && window.QZ.subjects.anh; if (!S) return;
+  const PH = 'Phát âm', ST = 'Trọng âm', LG = 'Ngữ pháp & từ vựng', RD = 'Đọc hiểu', WR = 'Viết câu', SG = 'Biển báo & thông báo';
+  const W1 = 'Worksheet 1', W2 = 'Worksheet 2';
+  const say = true;
+  ['Trọng âm', 'Biển báo & thông báo'].forEach(t => { if (!S.topics.includes(t)) S.topics.splice(1, 0, t); });
+
+  S.tagline = 'Units 1 – 6 · Worksheet 1, 2 · Đọc hiểu · Viết lại câu · Viết câu hoàn chỉnh';
+  S.scope.unshift(
+    { h: 'First term exam revision – Grade 7', items: ['Vocabulary Unit 1 – 6: My hobbies · Healthy living · Community service · Music and Arts · Food and drink · A visit to a school.', 'Skills: Reading / Listening for specific information; Speaking and writing.', 'Types of exercises: Phonetics (underlined words, stress pattern); Multiple choice; Word forms / tenses; Reading (gap fill, comprehension); Writing (rewrite, complete sentences); Listening (circle the correct answer).'] },
+    { h: 'Language focus', items: ['Present simple, Present continuous & Past simple.', 'Verbs of liking and disliking (+ V-ing).', 'Simple sentences.', 'Expressing agreement: too / either.', 'Comparisons: like, different from, (not) as … as, the same as.', 'Modal verbs: should, shouldn\'t.', 'Countable / uncountable nouns; some, a lot of, lots of; How much / How many.', 'Suggestions: Let\'s…, Why don\'t we…, What / How about + V-ing…', 'Prepositions of time and place.'],
+      tip: '<b>too</b> dùng trong câu khẳng định (I like it, too); <b>either</b> dùng trong câu phủ định (I don\'t like it, either).' },
+    { h: 'Speaking test – chọn 1 chủ đề', items: ['Unit 1: Talking about one of your hobbies.', 'Unit 2: Talking about one health problem and how to deal with it.', 'Unit 3: Talking about your favourite school activities.', 'Unit 4: Talking about a musical performance at your school.', 'Unit 5: Talking about a popular food or drink in your country.'],
+      tip: 'Khung nói 1 phút: <b>Giới thiệu chủ đề → 3 ý (what / when / why) → cảm nghĩ</b>. Ví dụ: "My hobby is … I started it when … I like it because … In the future, I want to …".' }
+  );
+
+  const SCOUT = '<p><b>Scouting</b> <i>(tóm lược nội dung bài đọc Worksheet 1 – phần VI; em đọc bản đầy đủ trên tờ worksheet)</i></p><p>Scouting started in England in 1907. Three years later, the Boy Scouts of America began. Today Boy Scout programmes are in more than 140 countries, and the United States alone has over 4 million Scouts. Scouts learn useful skills and have fun: they swim, play sports, go camping and hiking, and learn how to survive outdoors and protect the environment. They also make arts and crafts, learn first aid, use computers and fix cars. Scouts often do community service and volunteer work, and they learn teamwork by working together.</p>';
+
+  const add = [
+    /* ===== WORKSHEET 1 ===== */
+    { t: PH, src: W1, ic: '🔈', say, q: 'I.1 Choose the word whose underlined part is pronounced differently: c<u>o</u>ffee · b<u>o</u>ttle · d<u>o</u>ctor · m<u>o</u>rning', o: ['coffee', 'bottle', 'doctor', 'morning'], a: 3,
+      hint: 'Chữ "o" thường đọc /ɒ/ (ngắn); "or" đọc /ɔː/ (dài).', e: '<p>morning /ˈmɔːnɪŋ/ đọc <b>/ɔː/</b>; coffee, bottle, doctor đọc /ɒ/.</p>' },
+    { t: PH, src: W1, ic: '🔈', say, q: 'I.2 ma<u>ch</u>ine · <u>ch</u>ef · massa<u>g</u>e · bro<u>ch</u>ure', o: ['machine', 'chef', 'massage', 'brochure'], a: 2,
+      hint: 'Ba từ gốc Pháp có "ch" đọc /ʃ/.', e: '<p>massage /ˈmæsɑːʒ/ đọc <b>/ʒ/</b>; machine, chef, brochure đọc /ʃ/.</p>' },
+    { t: PH, src: W1, ic: '🔈', say, q: 'I.3 t<u>a</u>lk · s<u>a</u>w · wh<u>a</u>t · b<u>a</u>ll', o: ['talk', 'saw', 'what', 'ball'], a: 2,
+      hint: 'Ba từ đọc /ɔː/ dài, một từ đọc /ɒ/ ngắn.', e: '<p>what /wɒt/ đọc <b>/ɒ/</b>; talk, saw, ball đọc /ɔː/.</p>' },
+    { t: PH, src: W1, ic: '🔈', say, q: 'I.4 dist<u>ur</u>b · t<u>ur</u>n · c<u>ur</u>tain · temperat<u>ur</u>e', o: ['disturb', 'turn', 'curtain', 'temperature'], a: 3,
+      hint: '"ur" trong âm tiết nhấn đọc /ɜː/; ở âm tiết không nhấn đọc nhẹ /ə/.', e: '<p>temperature /ˈtemprətʃə(r)/ – "ure" đọc <b>/ə/</b>; disturb, turn, curtain đọc /ɜː/.</p>' },
+    { t: PH, src: W1, ic: '🔈', say, q: 'I.5 divi<u>s</u>ion · occa<u>s</u>ion · lei<u>s</u>ure · en<u>s</u>ure', o: ['division', 'occasion', 'leisure', 'ensure'], a: 3,
+      hint: '"-sion", "-sure" sau nguyên âm thường đọc /ʒ/.', e: '<p>ensure /ɪnˈʃʊə(r)/ đọc <b>/ʃ/</b>; division, occasion, leisure đọc /ʒ/.</p>' },
+    { t: ST, src: W1, ic: '🎯', say, q: 'II.6 Choose the word with the different stress pattern.', o: ['celebrate', 'equipment', 'talented', 'recipe'], a: 1,
+      hint: 'Đọc to từng từ, vỗ tay ở âm tiết nhấn.', e: '<p>equipment /ɪˈkwɪpmənt/ nhấn âm <b>2</b>; ba từ còn lại nhấn âm 1: CEL-e-brate, TAL-ent-ed, REC-i-pe.</p>' },
+    { t: ST, src: W1, ic: '🎯', say, q: 'II.7 Choose the word with the different stress pattern.', o: ['ingredient', 'lemonade', 'composer', 'photography'], a: 1,
+      hint: 'Đuôi "-ade" thường nhận trọng âm.', e: '<p>lemonade /ˌleməˈneɪd/ nhấn âm <b>3</b>; in-GRE-di-ent, com-PO-ser, pho-TOG-ra-phy nhấn âm 2.</p>' },
+    { t: ST, src: W1, ic: '🎯', say, q: 'II.8 Choose the word with the different stress pattern.', o: ['unusual', 'mountainous', 'teenager', 'instrument'], a: 0,
+      hint: 'Tiền tố "un-" không nhận trọng âm.', e: '<p>unusual /ʌnˈjuːʒuəl/ nhấn âm <b>2</b>; MOUN-tain-ous, TEEN-ag-er, IN-stru-ment nhấn âm 1.</p>' },
+    { t: ST, src: W1, ic: '🎯', say, q: 'II.9 Choose the word with the different stress pattern.', o: ['impolite', 'exciting', 'attention', 'attracting'], a: 0,
+      hint: 'Từ nào có 3 âm tiết nhấn ở âm cuối?', e: '<p>impolite /ˌɪmpəˈlaɪt/ nhấn âm <b>3</b>; ex-CI-ting, at-TEN-tion, at-TRAC-ting nhấn âm 2.</p>' },
+    { t: ST, src: W1, ic: '🎯', say, q: 'II.10 Choose the word with the different stress pattern.', o: ['midterm', 'private', 'teaspoon', 'control'], a: 3,
+      hint: 'Động từ 2 âm tiết thường nhấn âm 2; danh từ, tính từ 2 âm tiết thường nhấn âm 1.', e: '<p>control /kənˈtrəʊl/ nhấn âm <b>2</b>; PRI-vate, TEA-spoon, MID-term nhấn âm 1.</p><div class="memo">Từ "midterm" có từ điển ghi nhấn âm 2 (/ˌmɪdˈtɜːm/); theo đáp án phổ biến của dạng bài này, chọn D – control. Em hỏi lại thầy cô nếu cần.</div>' },
+    { t: LG, src: W1, ic: '🍳', q: '11. My mother likes ___. She can cook lots of delicious dishes.', o: ['woodcarving', 'cooking', 'model making', 'birdwatching'], a: 1,
+      hint: 'Câu sau nhắc đến "cook… dishes".', e: '<p>Nấu được nhiều món ngon → thích <b>cooking</b>. like + V-ing.</p>' },
+    { t: LG, src: W1, ic: '👖', q: '12. I can\'t button my jeans – I\'ll have to ___.', o: ['eat more junk food', 'go out regularly', 'see my doctor', 'go on a diet'], a: 3,
+      hint: 'Quần chật vì tăng cân → cần làm gì?', e: '<p>Không cài được khuy quần (tăng cân) → <b>go on a diet</b> (ăn kiêng).</p>' },
+    { t: LG, src: W1, ic: '🤒', q: '13. She\'s got a high ___ – almost 40°.', o: ['flu', 'headache', 'sore throat', 'temperature'], a: 3,
+      hint: '40° là số đo gì?', e: '<p>have a high <b>temperature</b> = sốt cao.</p>' },
+    { t: LG, src: W1, ic: '🖼️', q: '14. I went to the 3D ___ last weekend. The paintings were excellent!', o: ['movie theater', 'concert hall', 'opera house', 'art museum'], a: 3,
+      hint: 'Nơi trưng bày tranh (paintings).', e: '<p>Paintings → <b>art museum</b> (bảo tàng nghệ thuật). Concert hall dành cho hoà nhạc.</p>' },
+    { t: LG, src: W1, ic: '🎭', q: '15. The ___ is rather older now; however, his acting skills are still wonderful.', o: ['composer', 'actor', 'artist', 'actress'], a: 1,
+      hint: '"his acting skills" → nam, diễn xuất.', e: '<p>Diễn xuất + "his" → <b>actor</b>. Actress là nữ diễn viên.</p>' },
+    { t: LG, src: W1, ic: '🎂', q: '16. Flour is the main ___ in cakes.', o: ['recipe', 'dish', 'part', 'ingredient'], a: 3,
+      hint: 'Bột mì là một "nguyên liệu".', e: '<p><b>ingredient</b> = nguyên liệu. Recipe = công thức; dish = món ăn.</p>' },
+    { t: LG, src: W1, ic: '🍋', q: '17. My lemonade is a bit ___. Can you give me some sugar, please?', o: ['sour', 'sweet', 'spicy', 'salty'], a: 0,
+      hint: 'Cần thêm đường vì nước chanh như thế nào?', e: '<p>Cần thêm đường → nước chanh <b>sour</b> (chua).</p>' },
+    { t: LG, src: W1, ic: '🤝', q: '18. Every year, the charity ___ food and blankets for homeless people.', o: ['provides', 'provided', 'providing', 'provide'], a: 0,
+      hint: '"Every year" → hiện tại đơn; chủ ngữ số ít.', e: '<p>Thói quen lặp lại (every year), chủ ngữ "the charity" số ít → <b>provides</b>.</p>' },
+    { t: LG, src: W1, ic: '🍳', q: '19. Can I have ___ sausages and ___ omelette with fries on the side, please?', o: ['some / an', 'any / an', 'some / a', 'any / a'], a: 0,
+      hint: 'Lời đề nghị dùng "some". "omelette" bắt đầu bằng nguyên âm.', e: '<p>Câu xin/mời dùng <b>some</b>; "omelette" /ˈɒmlət/ bắt đầu bằng nguyên âm → <b>an</b>.</p>' },
+    { t: LG, src: W1, ic: '📚', q: '20. She studied very hard, ___ she passed all the exams.', o: ['so', 'and', 'because', 'but'], a: 0,
+      hint: 'Vế sau là <b>kết quả</b> của vế trước.', e: '<p>Nguyên nhân → kết quả: dùng <b>so</b> (vì vậy).</p>' },
+    { t: RD, src: W1, ic: '⛺', passage: SCOUT, q: '31. Scouting began in the US in ___.', o: ['1907', '1910', '1917', '1920'], a: 1,
+      hint: 'England 1907, Mỹ "three years later".', e: '<p>1907 + 3 = <b>1910</b>.</p>' },
+    { t: RD, src: W1, ic: '⛺', passage: SCOUT, q: '32. There are over 4 million Scouts in ___.', o: ['England', 'the USA', 'the world', 'North America'], a: 1,
+      hint: 'Tìm "4 million".', e: '<p>"In the United States alone, there are over 4 million Scouts" → <b>the USA</b>.</p>' },
+    { t: RD, src: W1, ic: '⛺', passage: SCOUT, q: '33. Scouts learn many skills EXCEPT ___.', o: ['swimming', 'collecting things', 'going camping', 'playing sports'], a: 1,
+      hint: 'EXCEPT = <b>không</b> được nhắc tới trong bài.', e: '<p>Bài có swim, camping, play sports; không có <b>collecting things</b>.</p>' },
+    { t: RD, src: W1, ic: '⛺', passage: SCOUT, q: '34. Scouts activities include many EXCEPT ___.', o: ['learning how to make cars', 'making arts and crafts', 'learning first aid', 'learning how to use computers'], a: 0,
+      hint: 'Bài nói "fix cars" (sửa xe), không phải "make cars".', e: '<p>Scouts học <b>sửa</b> ô tô (fix cars), không học <b>chế tạo</b> ô tô → A.</p>' },
+    { t: RD, src: W1, ic: '⛺', passage: SCOUT, q: '35. Scouts learn teamwork by ___.', o: ['working one by one', 'working alone', 'working all year round', 'working in groups'], a: 3,
+      hint: '"by working together".', e: '<p>working together = <b>working in groups</b>.</p>' },
+    { t: SG, src: W1, ic: '🎹', q: '36. Notice: "BIGGEST SALE OF THE YEAR!!! (2 pianos) – Perfect working order – Beautiful sound – Some small marks – Call: 0777654321". What does the notice tell us about the piano?', o: ['The piano is nearly as good as new.', 'The piano is as beautiful as a new one.', 'Someone will deliver the piano if you call this number.', 'The piano is only suitable for beginners.'], a: 0,
+      hint: 'Hoạt động hoàn hảo, âm hay, chỉ vài vết xước nhỏ.', e: '<p>"Perfect working order, beautiful sound, some small marks" → gần như mới: <b>nearly as good as new</b>. B sai vì có vết xước.</p>' },
+    { t: SG, src: W1, ic: '🚸', q: '37. Sign: "School Safety Zone – Max speed 20 when lights flash". What does this sign tell drivers to do?', o: ['Slow down to 20 mph in school zones for children\'s safety.', 'Reduce their speed to 20 mph when the lights are flashing.', 'Stop immediately and wait for the children to cross.', 'Drive more carefully in school zones.'], a: 1,
+      hint: 'Chú ý điều kiện "when lights flash".', e: '<p>Biển chỉ giới hạn 20 khi <b>đèn nhấp nháy</b> → B. A thiếu điều kiện đèn.</p>' },
+    { t: SG, src: W1, ic: '💺', q: '38. Notice: "SEATS AT THE FRONT RESERVED FOR CHILDREN". What does the notice say?', o: ['Children should not be here.', 'Adults cannot sit at the front.', 'There are no seats at the back.', 'Children should come with their parents.'], a: 1,
+      hint: 'reserved for = dành riêng cho.', e: '<p>Ghế phía trước dành riêng cho trẻ em → người lớn <b>không được ngồi</b> phía trước.</p>' },
+
+    /* ===== WORKSHEET 2 ===== */
+    { t: PH, src: W2, ic: '🔈', say, q: 'I.1 <u>g</u>uitar · <u>g</u>reen · <u>g</u>old · aller<u>g</u>y', o: ['guitar', 'green', 'gold', 'allergy'], a: 3,
+      hint: '"g" trước e, i, y thường đọc /dʒ/.', e: '<p>allergy /ˈælədʒi/ đọc <b>/dʒ/</b>; guitar, green, gold đọc /g/.</p>' },
+    { t: PH, src: W2, ic: '🔈', say, q: 'I.2 <u>c</u>old · <u>c</u>entre · <u>c</u>ity · <u>c</u>inema', o: ['cold', 'centre', 'city', 'cinema'], a: 0,
+      hint: '"c" trước e, i, y đọc /s/; trước a, o, u đọc /k/.', e: '<p>cold đọc <b>/k/</b>; centre, city, cinema đọc /s/.</p>' },
+    { t: PH, src: W2, ic: '🔈', say, q: 'I.3 b<u>o</u>ttle · r<u>o</u>se · c<u>o</u>ffee · s<u>o</u>ft', o: ['bottle', 'rose', 'coffee', 'soft'], a: 1,
+      hint: 'o + phụ âm + e câm thường đọc /əʊ/.', e: '<p>rose /rəʊz/ đọc <b>/əʊ/</b>; bottle, coffee, soft đọc /ɒ/.</p><div class="memo">Bản làm khoanh A – chưa đúng; bottle đọc /ɒ/ giống coffee, soft.</div>' },
+    { t: PH, src: W2, ic: '🔈', say, q: 'I.4 f<u>u</u>ture · ret<u>u</u>rn · s<u>u</u>nburnt · b<u>u</u>rger', o: ['future', 'return', 'sunburnt', 'burger'], a: 0,
+      hint: '"ur" đọc /ɜː/.', e: '<p>future /ˈfjuːtʃə(r)/ – "u" đọc <b>/juː/</b>; return, sunburnt, burger – "ur" đọc /ɜː/.</p>' },
+    { t: ST, src: W2, ic: '🎯', say, q: 'II.1 Choose a word that has different stressed syllable from others.', o: ['ingredient', 'environment', 'community', 'neighbourhood'], a: 3,
+      hint: 'Ba từ nhấn âm 2.', e: '<p>neighbourhood /ˈneɪbəhʊd/ nhấn âm <b>1</b>; in-GRE-di-ent, en-VI-ron-ment, com-MU-ni-ty nhấn âm 2.</p>' },
+    { t: ST, src: W2, ic: '🎯', say, q: 'II.2 Choose a word that has different stressed syllable from others.', o: ['university', 'homework', 'students', 'tutors'], a: 0,
+      hint: 'Đuôi "-ity" → trọng âm rơi vào âm tiết ngay trước nó.', e: '<p>university /ˌjuːnɪˈvɜːsəti/ nhấn âm <b>3</b>; HOME-work, STU-dents, TU-tors nhấn âm 1.</p>' },
+    { t: ST, src: W2, ic: '🎯', say, q: 'II.3 Choose a word that has different stressed syllable from others.', o: ['saxophone', 'guitar', 'portrait', 'artist'], a: 1,
+      hint: 'Từ nào nhấn âm 2?', e: '<p>guitar /ɡɪˈtɑː(r)/ nhấn âm <b>2</b>; SAX-o-phone, POR-trait, AR-tist nhấn âm 1.</p>' },
+    { t: ST, src: W2, ic: '🎯', say, q: 'II.4 Choose a word that has different stressed syllable from others.', o: ['lecture', 'noodle', 'pavement', 'compose'], a: 3,
+      hint: '"compose" là động từ.', e: '<p>compose /kəmˈpəʊz/ nhấn âm <b>2</b>; LEC-ture, NOO-dle, PAVE-ment nhấn âm 1.</p><div class="memo">Bản làm khoanh B (noodle) – noodle nhấn âm 1 nên không phải đáp án.</div>' },
+    { t: LG, src: W2, ic: '🎲', q: 'III.1 My father and I are playing ___ and my mother is cooking.', o: ['gardening', 'horse-riding', 'skating', 'monopoly'], a: 3,
+      hint: '"play" + trò chơi.', e: '<p>play <b>monopoly</b> (cờ tỉ phú). Các hoạt động khác dùng "go/do".</p>' },
+    { t: LG, src: W2, ic: '🍔', q: 'III.2 James is ___ on a lot of weight because he eats a lot of junk food.', o: ['bringing', 'taking', 'putting', 'losing'], a: 2,
+      hint: 'Cụm "put on weight" = tăng cân.', e: '<p><b>put on weight</b> = tăng cân (vì ăn nhiều đồ ăn nhanh).</p>' },
+    { t: LG, src: W2, ic: '🧺', q: 'III.3 You don\'t need to take ___ food for the trip. We\'ll get ___ at the supermarket when we get there.', o: ['a / some', 'some / any', 'any / some', 'the / a few'], a: 2,
+      hint: 'Câu phủ định dùng any; câu khẳng định dùng some.', e: '<p>"don\'t need to take <b>any</b> food" (phủ định); "We\'ll get <b>some</b>" (khẳng định) → C.</p><div class="memo">Bản làm khoanh B (some / any) – đảo ngược thứ tự, chưa đúng.</div>' },
+    { t: LG, src: W2, ic: '🖼️', q: 'III.4 You can see many interesting portraits from many artists in that ___.', o: ['water puppet theatre', 'music concert', 'art gallery', 'opera house'], a: 2,
+      hint: 'portraits = tranh chân dung.', e: '<p>Tranh của hoạ sĩ trưng bày ở <b>art gallery</b>.</p>' },
+    { t: LG, src: W2, ic: '🎤', q: 'III.5 Jenny is a professional ___. How beautifully she sings!', o: ['composer', 'singer', 'actress', 'actor'], a: 1,
+      hint: '"she sings".', e: '<p>Hát hay → <b>singer</b>.</p>' },
+    { t: LG, src: W2, ic: '🧁', q: 'III.6 To make cakes, you need some ___ such as flour, sugar and eggs as well.', o: ['food', 'ingredients', 'dishes', 'drink'], a: 1,
+      hint: 'flour, sugar, eggs là gì của chiếc bánh?', e: '<p><b>ingredients</b> = nguyên liệu.</p>' },
+    { t: LG, src: W2, ic: '🏛️', q: 'III.7 The exhibit opens ___ the National Gallery ___ July.', o: ['in – at', 'at – at', 'at – in', 'at – on'], a: 2,
+      hint: 'at + địa điểm cụ thể; in + tháng.', e: '<p><b>at</b> the National Gallery, <b>in</b> July.</p>' },
+    { t: LG, src: W2, ic: '🎷', q: 'III.8 Jazz ___ in the US and is now popular throughout the world.', o: ['composed', 'originated', 'performed', 'showed'], a: 1,
+      hint: 'originate in = bắt nguồn từ.', e: '<p>Jazz <b>originated</b> in the US (bắt nguồn từ Mỹ).</p>' },
+    { t: LG, src: W2, ic: '⏰', q: 'III.9 It ___ me about two hours to do my homework each day.', o: ['takes', 'costs', 'uses', 'spends'], a: 0,
+      hint: 'It takes + sb + thời gian + to V.', e: '<p><b>It takes</b> me two hours to do… (tốn của tôi 2 giờ). Spend dùng với chủ ngữ là người: I spend two hours doing…</p>' },
+    { t: LG, src: W2, ic: '🏡', q: 'III.10 The villagers are ___ they were years ago. There is no change at all.', o: ['as friendly as', 'different from', 'not as friendly as', 'the same'], a: 0,
+      hint: '"no change at all" → giống hệt trước đây. Kiểm tra ngữ pháp từng phương án.', e: '<p>Không thay đổi → so sánh ngang bằng <b>as friendly as</b>. B, C trái nghĩa; D thiếu "as" (phải là "the same as").</p><div class="memo">Bản làm khoanh B và D – chưa đúng.</div>' },
+    { t: RD, src: W2, ic: '🍜', q: 'V.1 Pho might be Vietnam\'s ___ famous dish, but bun cha is the top choice at lunchtime in Hanoi.', o: ['most', 'the most', 'best', 'the best'], a: 0,
+      hint: 'Sau sở hữu cách (Vietnam\'s) không dùng "the".', e: '<p>Vietnam\'s <b>most</b> famous dish. Sở hữu cách đã thay cho "the" nên B sai; "best famous" sai.</p><div class="memo">Bản làm khoanh B – chưa đúng.</div>' },
+    { t: RD, src: W2, ic: '🍜', q: 'V.2 Whether you eat bun cha in a restaurant or a small street cart, you will be ___ with a plate of vermicelli.', o: ['cooked', 'made', 'served', 'tried'], a: 2,
+      hint: 'be served with = được phục vụ kèm.', e: '<p>you will be <b>served</b> with a plate of vermicelli (được phục vụ kèm một đĩa bún).</p><div class="memo">Bản làm khoanh D – chưa đúng.</div>' },
+    { t: RD, src: W2, ic: '🌿', q: 'V.3 … a bowl of broth with grilled pork and a ___ of fresh herbs.', o: ['bottle', 'pot', 'bar', 'basket'], a: 3,
+      hint: 'Rau thơm đựng trong gì?', e: '<p>a <b>basket</b> of fresh herbs (một rổ rau thơm).</p>' },
+    { t: RD, src: W2, ic: '🍜', q: 'V.4 The broth and the pork are the ones that make this dish ___.', o: ['simple', 'comfort', 'specially', 'unique'], a: 3,
+      hint: 'make + danh từ + <b>tính từ</b>; ý nghĩa: làm món ăn trở nên đặc biệt.', e: '<p>make this dish <b>unique</b> (độc đáo). "specially" là trạng từ; "comfort" là danh từ; "simple" trái ý.</p><div class="memo">Bản làm khoanh A – chưa đúng.</div>' },
+    { t: RD, src: W2, ic: '🌃', q: 'V.5 It\'s what Obama ate during his night ___ with Bourdain.', o: ['out', 'in', 'towards', 'along'], a: 0,
+      hint: 'a night out = một buổi tối đi chơi bên ngoài.', e: '<p>night <b>out</b> = buổi tối đi ăn/đi chơi bên ngoài.</p>' }
+  ];
+  S.questions.push(...add);
+
+  S.essays.push(
+    { t: LG, src: 'WS1 – IV, V', ic: '🛠️', kind: 'fill', bank: false, q: 'Worksheet 1 – IV. Find and correct the mistake (gõ từ đúng). V. Complete with the correct preposition of time and place.',
+      items: [
+        { q: '21. While we <b>was</b> on holiday, we spent most of our time sightseeing. → ___', a: ['were'], why: 'Chủ ngữ "we" → were.' },
+        { q: '22. Excuse me! I\'d like two <b>kilo</b> of beef, please. → ___', a: ['kilos'], why: 'two + danh từ số nhiều.' },
+        { q: '23. There <b>are</b> any oranges on the table in the kitchen. → ___', a: ["aren't", 'are not'], why: '"any" dùng trong câu phủ định → There aren\'t any (hoặc sửa any → some).' },
+        { q: '24. How much <b>is</b> one kilo of rice cost? → ___', a: ['does'], why: 'How much does … cost?' },
+        { q: '25. There are some apples but there <b>aren\'t</b> any water left. → ___', a: ["isn't", 'is not'], why: '"water" không đếm được → isn\'t.' },
+        { q: '26. She is doing yoga ___ the club.', a: ['at'] },
+        { q: '27. My clothes aren\'t ___ the sofa. Where are they?', a: ['on'] },
+        { q: '28. He is watching a movie with his girlfriend ___ the moment.', a: ['at'] },
+        { q: '29. He was born ___ the spring of 2012.', a: ['in'] },
+        { q: '30. His graduation party is held ___ a restaurant ___ District 1. (gõ: at, in)', a: ['at, in', 'at in'] }
+      ], a: '<p>Giới từ: <b>at</b> + địa điểm cụ thể/thời điểm (at the club, at the moment); <b>on</b> + bề mặt/thứ, ngày; <b>in</b> + mùa, tháng, năm, khu vực lớn (in the spring, in District 1).</p>' },
+    { t: WR, src: 'WS1 – VIII', ic: '✍️', kind: 'build', q: 'Worksheet 1 – VIII. Rewrite the following sentences based on the given words. Bấm các ô chữ theo thứ tự.',
+      items: [
+        { q: '39. If the weather doesn\'t improve, the camping trip will be cancelled. (Unless)', clue: 'Unless = If … not', a: 'Unless the weather improves, the camping trip will be cancelled.' },
+        { q: '40. You should work harder to pass the exam. (If)', clue: 'If you want to …, you should …', a: 'If you want to pass the exam, you should work harder.' },
+        { q: '41. Their results and our results are not the same. (different)', clue: 'different from', a: 'Their results are different from ours.' },
+        { q: '42. Why don\'t we sit down and have a cup of coffee? (about)', clue: 'How about + V-ing', a: 'How about sitting down and having a cup of coffee?' },
+        { q: '43. The music festival this year is not very good. Last year\'s was better. (as)', clue: 'not as … as', a: "The music festival this year is not as good as last year's." },
+        { q: '44. No other art museum in the world is as large as The Louvre in Paris. (largest)', clue: 'the largest … in the world', a: 'The Louvre in Paris is the largest art museum in the world.', why: 'Bản làm viết "The Louvre is Paris" – cần sửa thành <b>in</b> Paris.' },
+        { q: '45. The water puppet show wasn\'t very interesting. The musical performance was much better. (as … as)', clue: "wasn't as … as", a: "The water puppet show wasn't as interesting as the musical performance." },
+        { q: '46. How much do two kilos of rice cost? (are)', clue: 'How much are + danh từ số nhiều?', a: 'How much are two kilos of rice?' }
+      ], a: '<p>Ghi nhớ: Unless = If … not; How about + V-ing; different from; not as … as; the + so sánh nhất + in the world.</p>' },
+    { t: LG, src: 'WS2 – IV', ic: '⏱️', kind: 'fill', bank: false, q: 'Worksheet 2 – IV. Complete the sentences, using the correct form of the verbs in brackets.',
+      items: [
+        { q: '1. The boy enjoys (have) ___ his lunch at school.', a: ['having'], why: 'enjoy + V-ing.' },
+        { q: '2. He usually (go) ___ jogging for half an hour before breakfast.', a: ['goes'], why: 'usually → hiện tại đơn, ngôi 3 số ít.' },
+        { q: '3. Last week, I (collect) ___ twenty bottles from various parts of the house after the party.', a: ['collected'], why: 'Last week → quá khứ đơn.' },
+        { q: '4. Yesterday, I (wake) ___ at 9 o\'clock, …', a: ['woke', 'woke up'], why: 'wake là động từ bất quy tắc: wake – <b>woke</b> – woken. Bản làm viết "waked" – chưa đúng.' },
+        { q: '… (have) ___ breakfast …', a: ['had'] },
+        { q: '… and (listen) ___ to music.', a: ['listened'] },
+        { q: '5. My house is very dirty. I (clean) ___ it tomorrow.', a: ['will clean', 'am going to clean', "'m going to clean"], why: 'tomorrow → tương lai (will / be going to).' },
+        { q: '6. This coffee (taste) ___ terrible, …', a: ['tastes'], why: 'Động từ chỉ tri giác dùng hiện tại đơn.' },
+        { q: '… but the biscuits (be) ___ great.', a: ['are'], why: 'biscuits số nhiều → are.' },
+        { q: '7. Last year we (go) ___ on a school trip to Scotland.', a: ['went'] },
+        { q: '8. At the moment Joana (learn) ___ to cook some Vietnamese dishes.', a: ['is learning'], why: 'At the moment → hiện tại tiếp diễn.' },
+        { q: '9. My father (eat) ___ pho almost every morning at the restaurant nearby.', a: ['eats'] },
+        { q: '10. What (you, drink) ___, Mike?', a: ['do you drink', 'are you drinking'], why: 'Hỏi thói quen: do you drink; hỏi lúc đang nói: are you drinking.' }
+      ], a: '<p>Dấu hiệu thì: usually, every… → hiện tại đơn; at the moment, now → hiện tại tiếp diễn; yesterday, last…, ago → quá khứ đơn; tomorrow → tương lai.</p>' }
+  );
+})();
