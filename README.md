@@ -4,14 +4,16 @@ Dashboard ôn tập trực tuyến cho học sinh lớp 7, soạn theo "Nội du
 
 | Môn | Trắc nghiệm | Tự luận | Thi thử |
 |---|---|---|---|
-| Tiếng Anh 7 | 18 (6 câu đọc hiểu + 12 câu bổ sung Units 4–6) | 2 bài ghép câu (VII: 7 câu, VIII: 5 câu) | 60 phút |
-| KHTN 7 | 21 (Phần I: 10 · Phần II Đ/S: 3 · Phần III: 8) | 10 | 60 phút |
-| Lịch sử & Địa lí 7 | 32 (Sử 15 + Đ/S, Địa 15 + Đ/S) | 5 | 60 phút |
-| GDCD 7 | 11 (10 + Đ/S) | 4 | 45 phút |
-| Công nghệ 7 | 26 (25 + Đ/S) | 3 | 45 phút |
-| Tin học 7 | 32 (19 lí thuyết + 13 câu theo 2 bài thực hành) | 2 bài điền công thức | 45 phút |
+| Toán 7 | 39 (Phần I A, B, C + đề ôn tập) | 14 | 90 phút |
+| Ngữ văn 7 | 21 (Đề 1, Đề 2, Tiếng Việt) | 8 | 90 phút |
+| Tiếng Anh 7 | 69 (Worksheet 1, 2, đọc hiểu, bổ sung) | 5 | 60 phút |
+| KHTN 7 | 21 | 10 | 60 phút |
+| Lịch sử & Địa lí 7 | 32 | 5 | 60 phút |
+| GDCD 7 | 11 | 4 | 45 phút |
+| Công nghệ 7 | 26 | 3 | 45 phút |
+| Tin học 7 | 32 | 2 | 45 phút |
 
-Đề cương Toán và Ngữ văn không có trong bộ ảnh nên chưa đưa vào.
+Văn bản đọc hiểu môn Ngữ văn (Thầy giáo dạy vẽ, Lời ru của mẹ – Xuân Quỳnh) còn bản quyền nên không chép toàn văn; học sinh đọc trên tập đề cương, có thể tự dán văn bản vào tab "Văn bản" (chỉ lưu trên máy) để trang tô màu chi tiết.
 
 ## Tính năng
 
@@ -37,12 +39,11 @@ Một số câu trên bản chụp đã được khoanh/viết tay khác với �
 
 ## Đưa lên GitHub Pages
 
-1. Tạo repository mới trên GitHub (ví dụ `on-tap-cuoi-ky-1-lop7`), chọn Public.
-2. Bấm **Add file → Upload files**, kéo toàn bộ nội dung thư mục (gồm `index.html`, `assets/`, `data/`, `README.md`) vào, rồi **Commit changes**.
-3. Vào **Settings → Pages**, mục *Build and deployment* chọn *Deploy from a branch*, Branch `main`, thư mục `/ (root)`, bấm **Save**.
-4. Sau 1–2 phút, trang có địa chỉ dạng `https://<tên-tài-khoản>.github.io/on-tap-cuoi-ky-1-lop7/`.
+**Cách 1 – nhanh nhất (1 file):** dùng file `index.html` trong gói `goi-0-mot-file.zip` (đã gộp toàn bộ). Tạo repository → **Add file → Upload files** → kéo đúng file `index.html` vào → **Commit changes** → **Settings → Pages** → Branch `main`, thư mục `/ (root)` → **Save**.
 
-Không cần cài đặt hay build; có thể mở trực tiếp `index.html` trên máy tính.
+**Cách 2 – nhiều gói nhỏ:** giải nén lần lượt `goi-1-khung.zip` … `goi-5-su-dia-gdcd-cn.zip` vào cùng một thư mục trên máy (chọn "Giải nén vào đây", ghi đè nếu hỏi). Sau đó mở trang **Upload files** của repository và kéo **các thư mục/tệp đã giải nén** (`index.html`, `README.md`, `assets`, `data`) vào – mỗi lần một gói cũng được. GitHub **không tự giải nén** file .zip, vì vậy không tải nguyên file .zip lên.
+
+Sau 1–2 phút, trang có địa chỉ dạng `https://<tên-tài-khoản>.github.io/<tên-repository>/`.
 
 ## Cấu trúc
 
@@ -51,5 +52,5 @@ index.html
 assets/app.js       – giao diện, chấm điểm, thi thử, báo cáo
 assets/figures.js   – thư viện hình vẽ SVG
 assets/style.css
-data/anh.js, khtn.js, lsdl.js, gdcd.js, cn.js, tin.js – câu hỏi từng môn
+data/toan.js, van.js, anh.js, anh-ws.js, khtn.js, lsdl.js, gdcd.js, cn.js, tin.js – câu hỏi từng môn
 ```

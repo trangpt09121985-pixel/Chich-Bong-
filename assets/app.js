@@ -249,7 +249,7 @@
       <section class="howto">
         <div><b>1</b><p><strong>📝 Luyện trắc nghiệm</strong>Chọn đáp án để thấy ngay đúng/sai và lời giải có hình động.</p></div>
         <div><b>2</b><p><strong>✍️ Tự luận</strong>Tự làm ra giấy, rồi bấm "Xem lời giải" để so sánh từng bước và tự chấm.</p></div>
-        <div><b>3</b><p><strong>⏱ Thi thử</strong>Anh, KHTN, Sử – Địa 60 phút · GDCD, Công nghệ, Tin học 45 phút. Lời giải mở sau khi nộp bài.</p></div>
+        <div><b>3</b><p><strong>⏱ Thi thử</strong>Toán, Văn 90 phút · Anh, KHTN, Sử – Địa 60 phút · GDCD, Công nghệ, Tin 45 phút. Lời giải mở sau khi nộp bài.</p></div>
       </section>
     </main>
     <footer class="foot"><div class="wrap">Tài liệu ôn tập soạn theo đề cương cuối học kì I của Trường THCS Trần Duy Hưng (phường Yên Hòa, Hà Nội). Tiến độ chỉ lưu trên trình duyệt của máy đang dùng.</div></footer>`;
